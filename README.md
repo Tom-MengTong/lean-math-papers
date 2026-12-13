@@ -4,6 +4,12 @@ This repository collects the Lean 4 companions to papers by Meng Tong and collab
 
 ## Papers
 
+### A bound below 0.8 for normalized prime gaps
+
+[Proof guide](papers/prime-gaps-07998/README.md) · [Main theorem](papers/prime-gaps-07998/Integration/Verified.lean#L128) · [Fixed proof version](https://github.com/Tom-MengTong/lean-math-papers/tree/2b3a351b6d48d919680f0fc2f6d2edf83fdf921c/papers/prime-gaps-07998)
+
+**Main theorem formalized.** The limsup of consecutive prime gaps divided by the square root of the smaller prime times its natural logarithm is at most 0.7997711387038939. The proof uses pinned upstream proofs of ordinary RH and the explicit formula. Follow the guide for the full build, including the integration modules.
+
 ### Three-torsion in the Tate–Shafarevich groups of quadratic twists of BSD twins
 
 Hexagon submission `hexagon:2612.01664` · [Lean sources cited in the manuscript](https://github.com/Tom-MengTong/lean-math-papers/tree/94f7a47d54f984d23cf739fd128129158dd7c061/papers/visibility-bsd-twins)
@@ -14,7 +20,7 @@ Hexagon submission `hexagon:2612.01664` · [Lean sources cited in the manuscript
 
 ## Reproduce the checks
 
-Install [elan](https://github.com/leanprover/elan) and run the following from the repository root. The initial build needs network access to download dependencies.
+Install [elan](https://github.com/leanprover/elan). For prime gaps, follow the [complete instructions](papers/prime-gaps-07998/README.md#reproduction). For BSD twins, run the following from the repository root. The initial build needs network access to download dependencies.
 
 ```sh
 cd papers/visibility-bsd-twins
