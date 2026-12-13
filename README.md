@@ -6,6 +6,8 @@ This repository collects the Lean 4 companions to papers by Meng Tong and collab
 
 ### Three-torsion in the Tate–Shafarevich groups of quadratic twists of BSD twins
 
+Hexagon submission `hexagon:2612.01664` · [Lean sources cited in the manuscript](https://github.com/Tom-MengTong/lean-math-papers/tree/94f7a47d54f984d23cf739fd128129158dd7c061/papers/visibility-bsd-twins)
+
 [Proof guide](papers/visibility-bsd-twins/README.md) · [Main theorem](papers/visibility-bsd-twins/VisibilityTwins.lean#L33) · [Axiom audit](papers/visibility-bsd-twins/Audit.lean)
 
 **Partial formalization.** For each admissible parameter, Lean proves that each of the two twists has exactly two rational points. It also checks the auxiliary curve witnesses, local descent tests, a three-torsion equivalence and selected finite counting arguments. The Selmer comparison takes explicit arithmetic hypotheses. The analytic estimates and the full Tate–Shafarevich group conclusion remain outside the formalization.

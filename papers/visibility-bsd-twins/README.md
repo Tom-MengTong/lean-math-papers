@@ -1,5 +1,7 @@
 # Lean companion to *Three-torsion in the Tate–Shafarevich groups of quadratic twists of BSD twins*
 
+Hexagon submission `hexagon:2612.01664` · [Lean sources cited in the manuscript](https://github.com/Tom-MengTong/lean-math-papers/tree/94f7a47d54f984d23cf739fd128129158dd7c061/papers/visibility-bsd-twins)
+
 Start with [the entry file](VisibilityTwins.lean) and [the input definition](VisibilityTwins/Primes.lean). The project uses the mathlib groups of points on Weierstrass curves, with `Twin` for E′ and `Aux` for F. All declarations below are in the namespace `VisibilityTwins`.
 
 `per_parameter` takes signed integers U and V in the two specified progressions, UV positive, and a natural number q equal to the given norm. It assumes primality of |U|, |V| and q. From these hypotheses alone it proves that D is positive and squarefree, that each twin has **exactly two rational points**, and that the auxiliary twist has a rational point of infinite order and a nonzero class modulo 3. The last two assertions need not use the same point. `Example.arithmetic` is a closed instance. The hypotheses of `per_parameter` do not include rank, finiteness, Selmer group sizes or a prime-values theorem.
