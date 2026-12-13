@@ -1,0 +1,6 @@
+/.lake/
+/.cache/
+/.scratch/
+*.olean
+*.ilean
+.DS_Store
