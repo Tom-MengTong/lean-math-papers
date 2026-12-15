@@ -10,6 +10,12 @@ This repository collects the Lean 4 companions to papers by Meng Tong and collab
 
 **Main theorem formalized.** The limsup of consecutive prime gaps divided by the square root of the smaller prime times its natural logarithm is at most 0.7997711387038939. The proof uses pinned upstream proofs of ordinary RH and the explicit formula. Follow the guide for the full build, including the integration modules.
 
+### Bounded moments of Cassels pairing kernels in a prime-parameter family of elliptic curves
+
+[Proof guide](papers/cassels-kernel-moments/README.md) · [Signed recursion](papers/cassels-kernel-moments/CasselsMoments/Chain.lean) · [Axiom audit](papers/cassels-kernel-moments/Audit.lean)
+
+**Partial formalization.** Lean checks the block inequality for alternating forms, the signed expansion and iteration at every positive integer moment order, and selected local and descent identities. The arithmetic and analytic estimates over primes remain in the paper.
+
 ### Three-torsion in the Tate–Shafarevich groups of quadratic twists of BSD twins
 
 Hexagon submission `hexagon:2612.01664` · [Lean sources cited in the manuscript](https://github.com/Tom-MengTong/lean-math-papers/tree/94f7a47d54f984d23cf739fd128129158dd7c061/papers/visibility-bsd-twins)
@@ -20,7 +26,7 @@ Hexagon submission `hexagon:2612.01664` · [Lean sources cited in the manuscript
 
 ## Reproduce the checks
 
-Install [elan](https://github.com/leanprover/elan). For prime gaps, follow the [complete instructions](papers/prime-gaps-07998/README.md#reproduction). For BSD twins, run the following from the repository root. The initial build needs network access to download dependencies.
+Install [elan](https://github.com/leanprover/elan). For prime gaps, follow the [complete instructions](papers/prime-gaps-07998/README.md#reproduction). For Cassels moments, follow the [project guide](papers/cassels-kernel-moments/README.md#reproduction). For BSD twins, run the following from the repository root. The initial build needs network access to download dependencies.
 
 ```sh
 cd papers/visibility-bsd-twins
