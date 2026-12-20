@@ -1,0 +1,15 @@
+name = "cassels-arithmetic"
+version = "0.1.0"
+defaultTargets = ["CasselsArithmetic"]
+
+[[require]]
+name = "cassels-relations"
+path = "../formalization"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+
+[[lean_lib]]
+name = "CasselsArithmetic"
