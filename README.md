@@ -1,8 +1,14 @@
 # Lean proofs for mathematics papers
 
-This repository collects the Lean 4 companions to papers by Meng Tong and collaborators. Each paper has its own Lake project, pinned Lean toolchain and dependency manifest. Its guide matches the statements in the paper to the declarations that check them.
+This repository collects the Lean 4 companions to papers by Meng Tong and collaborators. Each paper has its own directory with pinned Lean toolchains and Lake manifests. Its guide matches the statements in the paper to the declarations that check them.
 
 ## Papers
+
+### Universal relations among Cassels–Tate pairings of simultaneous quadratic twists
+
+[Proof guide](papers/universal-cassels-relations/VERIFICATION.md) · [Theorem 1.1](papers/universal-cassels-relations/arithmetic-lean/CasselsArithmetic/ConclusionCriterion.lean) · [Fixed proof version](https://github.com/Tom-MengTong/lean-math-papers/tree/ba6556dcb27ac53deb9679ac9fee86ea33f04283/papers/universal-cassels-relations)
+
+**Main theorems formalized.** Lean verifies the universal relations, simultaneous realization and attainable ranks for the specified family using the finite-module cochain pairing. The comparison with the classical pairing on the Tate–Shafarevich group is cited from Morgan and Smith.
 
 ### A bound below 0.8 for normalized prime gaps
 
@@ -26,7 +32,7 @@ Hexagon submission `hexagon:2612.01664` · [Lean sources cited in the manuscript
 
 ## Reproduce the checks
 
-Install [elan](https://github.com/leanprover/elan). For prime gaps, follow the [complete instructions](papers/prime-gaps-07998/README.md#reproduction). For Cassels moments, follow the [project guide](papers/cassels-kernel-moments/README.md#reproduction). For BSD twins, run the following from the repository root. The initial build needs network access to download dependencies.
+Install [elan](https://github.com/leanprover/elan). For simultaneous twists, keep the [two projects](papers/universal-cassels-relations/README.md#reproduction) side by side. For prime gaps, follow the [complete instructions](papers/prime-gaps-07998/README.md#reproduction). For Cassels moments, follow the [project guide](papers/cassels-kernel-moments/README.md#reproduction). For BSD twins, run the following from the repository root. The initial build needs network access to download dependencies.
 
 ```sh
 cd papers/visibility-bsd-twins
