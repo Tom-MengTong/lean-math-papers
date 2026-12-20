@@ -6,7 +6,7 @@ This repository collects the Lean 4 companions to papers by Meng Tong and collab
 
 ### Universal relations among Cassels–Tate pairings of simultaneous quadratic twists
 
-[Proof guide](papers/universal-cassels-relations/VERIFICATION.md) · [Theorem 1.1](papers/universal-cassels-relations/arithmetic-lean/CasselsArithmetic/ConclusionCriterion.lean) · [Fixed proof version](https://github.com/Tom-MengTong/lean-math-papers/tree/ba6556dcb27ac53deb9679ac9fee86ea33f04283/papers/universal-cassels-relations)
+[Proof guide](papers/universal-cassels-relations/VERIFICATION.md) · [Theorem 1.1](papers/universal-cassels-relations/arithmetic-lean/CasselsArithmetic/ConclusionCriterion.lean) · [Fixed proof version](https://github.com/Tom-MengTong/lean-math-papers/tree/632896c53cf11ecf016a0ea4fd16d67fb45e5456/papers/universal-cassels-relations)
 
 **Main theorems formalized.** Lean verifies the universal relations, simultaneous realization and attainable ranks for the specified family using the finite-module cochain pairing. The comparison with the classical pairing on the Tate–Shafarevich group is cited from Morgan and Smith.
 
