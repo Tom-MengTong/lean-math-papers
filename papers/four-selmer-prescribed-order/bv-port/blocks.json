@@ -1,0 +1,1815 @@
+{
+  "Block01": {
+    "before": "92477434acbfa6f21cfedea29ce4aecfe7baff29696064440e8a3c42c59f0273",
+    "after": "1ec2e24d76390d6adf246c3037c29bb5b943c6c025953cbcf4fc238ddefe19c2",
+    "changes": [
+      [
+        1744,
+        [
+          "  exact differentiableAt_id.ofReal_cpow_const (zero_lt_one.trans_le ht).ne'\n",
+          "    (neg_ne_zero.mpr (Complex.ne_zero_of_re_pos hs))\n"
+        ],
+        [
+          "  exact (hasDerivAt_ofReal_cpow_const (zero_lt_one.trans_le ht).ne'\n",
+          "    (neg_ne_zero.mpr (Complex.ne_zero_of_re_pos hs))).differentiableAt\n"
+        ]
+      ]
+    ]
+  },
+  "Block02": {
+    "before": "87056472beb45596cd76014faf42f83f4f4f3cfeaacf623a7093c58a29d261bb",
+    "after": "d535571601ec5fbc2594d0fb4bcbfd62c812c5fca5cbeb404dfde76094e83302",
+    "changes": [
+      [
+        225,
+        [
+          "    exists p k : Nat, And ((N.primeFactors : Set Nat) p)\n"
+        ],
+        [
+          "    exists p k : Nat, And (p ∈ N.primeFactors)\n"
+        ]
+      ],
+      [
+        246,
+        [
+          "  have hpMem : (N.primeFactors : Set Nat) p :=\n"
+        ],
+        [
+          "  have hpMem : p ∈ N.primeFactors :=\n"
+        ]
+      ],
+      [
+        294,
+        [
+          "    (hp : (Finset.sigma (Finset.Icc 1 Q) Nat.divisors :\n",
+          "      Set (Sigma (fun _ : Nat => Nat))) p) :\n",
+          "    ((Finset.Icc 1 Q).product (Finset.Icc 1 Q) : Set (Prod Nat Nat))\n",
+          "      (Prod.mk p.2 (p.1 / p.2)) := by\n"
+        ],
+        [
+          "    (hp : p ∈ Finset.sigma (Finset.Icc 1 Q) Nat.divisors) :\n",
+          "    (Prod.mk p.2 (p.1 / p.2)) ∈ (Finset.Icc 1 Q).product (Finset.Icc 1 Q) := by\n"
+        ]
+      ],
+      [
+        753,
+        [
+          "    (hK : 0 <= K) (hf : forall i, (s : Set I) i -> f i <= K) :\n"
+        ],
+        [
+          "    (hK : 0 <= K) (hf : forall i, i ∈ s -> f i <= K) :\n"
+        ]
+      ],
+      [
+        796,
+        [
+          "    (hfg : forall i : I, (s : Set I) i -> f i <= g i + B) :\n"
+        ],
+        [
+          "    (hfg : forall i : I, i ∈ s -> f i <= g i + B) :\n"
+        ]
+      ],
+      [
+        1172,
+        [
+          "    continuous_const.div hAbsOne (fun t => by positivity)\n"
+        ],
+        [
+          "    continuous_const.div hAbsOne (fun t : Real => ne_of_gt (add_pos_of_nonneg_of_pos (abs_nonneg t) zero_lt_one))\n"
+        ]
+      ],
+      [
+        1274,
+        [
+          "    norm_num at h\n",
+          "    exact h\n"
+        ],
+        [
+          "    omega\n"
+        ]
+      ],
+      [
+        1653,
+        [
+          "      (fun t => by positivity)\n"
+        ],
+        [
+          "      (fun t : Real => ne_of_gt (add_pos_of_nonneg_of_pos (abs_nonneg t) zero_lt_one))\n"
+        ]
+      ],
+      [
+        1864,
+        [
+          "  have hCover : forall n, (Finset.Icc 1 Q : Set Nat) n ->\n",
+          "      ((Union.union (Finset.Icc 1 R) (Finset.Ioc R Q) : Finset Nat) : Set Nat) n := by\n"
+        ],
+        [
+          "  have hCover : forall n, n ∈ Finset.Icc 1 Q ->\n",
+          "      n ∈ (Finset.Icc 1 R ∪ Finset.Ioc R Q) := by\n"
+        ]
+      ],
+      [
+        1867,
+        [
+          "    have hAlternatives : Or ((Finset.Icc 1 R : Set Nat) n)\n",
+          "        ((Finset.Ioc R Q : Set Nat) n) := by\n"
+        ],
+        [
+          "    have hAlternatives : Or (n ∈ Finset.Icc 1 R)\n",
+          "        (n ∈ Finset.Ioc R Q) := by\n"
+        ]
+      ],
+      [
+        1882,
+        [
+          "        Finset.sum (Union.union (Finset.Icc 1 R) (Finset.Ioc R Q)) F :=\n"
+        ],
+        [
+          "        Finset.sum ((Finset.Icc 1 R ∪ Finset.Ioc R Q)) F :=\n"
+        ]
+      ]
+    ]
+  },
+  "Block03": {
+    "before": "8a7bf5e28482525c7fce6d51fc6d97fa35a366a00558cc72245949964ecb0723",
+    "after": "dbf818cd520092da8cb917491c809e4de46750ee2b73e3e2e3d73e24aa05e60d",
+    "changes": [
+      [
+        982,
+        [
+          "  have hderiv (t : Real) (ht : (Set.Icc 0 delta) t) :\n"
+        ],
+        [
+          "  have hderiv (t : Real) (ht : t ∈ Set.Icc 0 delta) :\n"
+        ]
+      ],
+      [
+        986,
+        [
+          "  have hbound (t : Real) (ht : (Set.Icc 0 delta) t) :\n"
+        ],
+        [
+          "  have hbound (t : Real) (ht : t ∈ Set.Icc 0 delta) :\n"
+        ]
+      ]
+    ]
+  },
+  "Block04": {
+    "before": "32c177680f42386d7401f9567bbf0b71d61503a9b25528f9f8ff28c5b549fe00",
+    "after": "5ceefc723508b8b099bb7455e68184ff9af9690ae73121c463cb0ce03648c14c",
+    "changes": [
+      [
+        230,
+        [
+          "def siegelCauchyCircle : Set ℂ := sphere 2 (3 / 2 : ℝ)\n"
+        ],
+        [
+          "noncomputable def siegelCauchyCircle : Set ℂ := sphere 2 (3 / 2 : ℝ)\n"
+        ]
+      ],
+      [
+        252,
+        [
+          "  have hone : ‖(1 : ℂ)‖ = 1 := by\n",
+          "    simpa only [Nat.cast_one] using Complex.norm_natCast 1\n",
+          "  rw [hone] at htriangle\n"
+        ],
+        []
+      ],
+      [
+        932,
+        [
+          "  · apply (Complex.differentiableAt_Gamma (s / 2) ?_).comp s\n",
+          "      ((differentiable_id.div_const (2 : Complex)).differentiableAt)\n"
+        ],
+        [
+          "  · refine DifferentiableAt.comp (f := fun z : ℂ => z / 2) (g := Complex.Gamma) s\n",
+          "      (Complex.differentiableAt_Gamma (s / 2) ?_) (differentiableAt_id.div_const (2 : ℂ))\n"
+        ]
+      ],
+      [
+        1671,
+        [
+          "    (hNonzero : forall u : Real, Set.uIcc a b u ->\n"
+        ],
+        [
+          "    (hNonzero : forall u : Real, u ∈ Set.uIcc a b ->\n"
+        ]
+      ],
+      [
+        1721,
+        [
+          "    (hNonzero : forall u : Real, Set.uIcc a b u ->\n"
+        ],
+        [
+          "    (hNonzero : forall u : Real, u ∈ Set.uIcc a b ->\n"
+        ]
+      ]
+    ]
+  },
+  "Block05": {
+    "before": "0a8eed9223aec36814143e8a3aad743bc594ae74d0db3be04713e64a632ad4f8",
+    "after": "0e8af66d5cf476c6dfa68ae58aa3677e27e8636ede475e4b851f03a9897f6118",
+    "changes": [
+      [
+        1078,
+        [
+          "    (hBound : forall n d : Nat, (Finset.Icc 1 Q : Set Nat) n ->\n",
+          "      (n.divisors : Set Nat) d -> h n d <= g d (n / d))\n",
+          "    (hNonneg : forall a b : Nat, (Finset.Icc 1 Q : Set Nat) a ->\n",
+          "      (Finset.Icc 1 Q : Set Nat) b -> 0 <= g a b) :\n"
+        ],
+        [
+          "    (hBound : forall n d : Nat, (n ∈ Finset.Icc 1 Q) ->\n",
+          "      (d ∈ n.divisors) -> h n d <= g d (n / d))\n",
+          "    (hNonneg : forall a b : Nat, (a ∈ Finset.Icc 1 Q) ->\n",
+          "      (b ∈ Finset.Icc 1 Q) -> 0 <= g a b) :\n"
+        ]
+      ],
+      [
+        1688,
+        [
+          "  have hSubset : forall k, (Finset.Ico R Q : Set Nat) k ->\n",
+          "      (Finset.Icc 1 Q : Set Nat) k := by\n"
+        ],
+        [
+          "  have hSubset : forall k, (k ∈ Finset.Ico R Q) ->\n",
+          "      (k ∈ Finset.Icc 1 Q) := by\n"
+        ]
+      ]
+    ]
+  },
+  "Block06": {
+    "before": "e535ba49cedd7f76e2ffacaada572a69e3080622bffebd45663146205b92d310",
+    "after": "85db2d6ff93426c25e6588278a79fb1931fe3cc0b49a92658ae8634a27ed730a",
+    "changes": [
+      [
+        1087,
+        [
+          "def siegelAnalyticDomain : Set ℂ := ball 2 (7 / 4 : ℝ)\n"
+        ],
+        [
+          "noncomputable def siegelAnalyticDomain : Set ℂ := ball 2 (7 / 4 : ℝ)\n"
+        ]
+      ]
+    ]
+  },
+  "Block07": {
+    "before": "5dcca4e1d2c20d6d5b99ddbdba8366f7d64a020e5f02581b521b53e5d5b377c5",
+    "after": "f238d00693ad7f45359f05149e542f334c1cb1f040835e0453d294dbd37a31c1",
+    "changes": [
+      [
+        191,
+        [
+          "      (s.filter (fun m => Ne (ArithmeticFunction.vonMangoldt m) 0) : Set Nat) n ->\n",
+          "        ((N ^ Nat.log 2 x).divisors : Set Nat) n := by\n"
+        ],
+        [
+          "      (n ∈ s.filter (fun m => Ne (ArithmeticFunction.vonMangoldt m) 0)) ->\n",
+          "        (n ∈ (N ^ Nat.log 2 x).divisors) := by\n"
+        ]
+      ],
+      [
+        195,
+        [
+          "        And ((s : Set Nat) n) (Ne (ArithmeticFunction.vonMangoldt n) 0) :=\n"
+        ],
+        [
+          "        And ((n ∈ s)) (Ne (ArithmeticFunction.vonMangoldt n) 0) :=\n"
+        ]
+      ],
+      [
+        199,
+        [
+          "        And ((Finset.Icc 1 x : Set Nat) n) (Not (Nat.Coprime n N)) :=\n"
+        ],
+        [
+          "        And ((n ∈ Finset.Icc 1 x)) (Not (Nat.Coprime n N)) :=\n"
+        ]
+      ],
+      [
+        823,
+        [
+          "      ((Finset.sigma (Finset.Icc 1 Q) Nat.divisors).image\n"
+        ],
+        [
+          "      z ∈ ((Finset.sigma (Finset.Icc 1 Q) Nat.divisors).image\n"
+        ]
+      ],
+      [
+        825,
+        [
+          "          Set (Prod Nat Nat)) z ->\n",
+          "      ((Finset.Icc 1 Q).product (Finset.Icc 1 Q) : Set (Prod Nat Nat)) z := by\n"
+        ],
+        [
+          "          Set (Prod Nat Nat)) ->\n",
+          "      z ∈ ((Finset.Icc 1 Q).product (Finset.Icc 1 Q) : Set (Prod Nat Nat)) := by\n"
+        ]
+      ],
+      [
+        1022,
+        [
+          "      forall t : Real, (Set.Icc (-T) T) t -> f t <= g t := by\n"
+        ],
+        [
+          "      forall t : Real, t ∈ Set.Icc (-T) T -> f t <= g t := by\n"
+        ]
+      ],
+      [
+        1503,
+        [
+          "    (hu : Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) u) :\n"
+        ],
+        [
+          "    (hu : u ∈ Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x)) :\n"
+        ]
+      ],
+      [
+        1509,
+        [
+          "      Set.Icc (-(1 : Real) / 2) (optimizedPerronLine x) u := by\n"
+        ],
+        [
+          "      u ∈ Set.Icc (-(1 : Real) / 2) (optimizedPerronLine x) := by\n"
+        ]
+      ]
+    ]
+  },
+  "Block08": {
+    "before": "3cafd74ab62af2e1b989727948e41a6f9464d68d16c6eb71ec7c6d106acc72d3",
+    "after": "bb4489756b6c80fd75c8521cbfe2f7d686d1dc56e3c7768f467de33cd00330b7",
+    "changes": [
+      [
+        365,
+        [
+          "  · simpa using hPow\n"
+        ],
+        []
+      ],
+      [
+        466,
+        [
+          "    apply (Complex.differentiableAt_Gamma (s / 2) ?_).comp s\n",
+          "      ((differentiable_id.div_const (2 : Complex)).differentiableAt)\n"
+        ],
+        [
+          "    refine DifferentiableAt.comp (f := fun z : ℂ => z / 2) (g := Complex.Gamma) s (Complex.differentiableAt_Gamma (s / 2) ?_) (differentiableAt_id.div_const (2 : ℂ))\n"
+        ]
+      ],
+      [
+        489,
+        [
+          "    apply (Complex.differentiableAt_Gamma ((s + 1) / 2) ?_).comp s\n",
+          "      (((differentiable_id.add_const (1 : Complex)).div_const\n",
+          "        (2 : Complex)).differentiableAt)\n"
+        ],
+        [
+          "    refine DifferentiableAt.comp (f := fun z : ℂ => (z + 1) / 2) (g := Complex.Gamma) s\n",
+          "      (Complex.differentiableAt_Gamma ((s + 1) / 2) ?_)\n",
+          "      ((differentiableAt_id.add_const (1 : ℂ)).div_const (2 : ℂ))\n"
+        ]
+      ],
+      [
+        548,
+        [
+          "  apply (Complex.differentiableAt_Gamma (s / 2) ?_).comp s\n",
+          "    ((differentiable_id.div_const (2 : Complex)).differentiableAt)\n"
+        ],
+        [
+          "  refine DifferentiableAt.comp (f := fun z : ℂ => z / 2) (g := Complex.Gamma) s (Complex.differentiableAt_Gamma (s / 2) ?_) (differentiableAt_id.div_const (2 : ℂ))\n"
+        ]
+      ],
+      [
+        597,
+        [
+          "    (Complex.continuous_re.isOpen_preimage _ isOpen_Ioi).mem_nhds (by norm_num)\n"
+        ],
+        [
+          "    (Complex.continuous_re.isOpen_preimage (Set.Ioi (1:ℝ)) isOpen_Ioi).mem_nhds (show (2:ℂ) ∈ Complex.re ⁻¹' Set.Ioi (1:ℝ) by norm_num)\n"
+        ]
+      ]
+    ]
+  },
+  "Block09": {
+    "before": "5a3b311fba5dcf3d9b0c1e9b1d3ccf3ef8e664aeb751669b5f7a0668fadc8762",
+    "after": "030e3c094865a63f271df8fa413ff01d361d45a5fb067db345b3e31d66b55508",
+    "changes": [
+      [
+        69,
+        [
+          "private theorem sum_zmod_val_inv_le_harmonic (N : ℕ) [NeZero N] :\n"
+        ],
+        [
+          "private theorem sum_zmod_val_inv_le_harmonic_private (N : ℕ) [NeZero N] :\n"
+        ]
+      ],
+      [
+        134,
+        [
+          "    _ ≤ 2 * (harmonic N : ℝ) := sum_zmod_val_inv_le_harmonic N\n"
+        ],
+        [
+          "    _ ≤ 2 * (harmonic N : ℝ) := sum_zmod_val_inv_le_harmonic_private N\n"
+        ]
+      ],
+      [
+        327,
+        [
+          "    (Complex.continuous_re.isOpen_preimage _ isOpen_Ioi).mem_nhds hs\n"
+        ],
+        [
+          "    (Complex.continuous_re.isOpen_preimage (Set.Ioi (0:ℝ)) isOpen_Ioi).mem_nhds (show s ∈ Complex.re ⁻¹' Set.Ioi (0:ℝ) from hs)\n"
+        ]
+      ],
+      [
+        909,
+        [
+          "  exact logDeriv_prod hFactor (fun p hp =>\n"
+        ],
+        [
+          "  exact logDeriv_fun_prod (f := levelCorrectionFactor chi) (x := s) hFactor (fun p hp =>\n"
+        ]
+      ]
+    ]
+  },
+  "Block10": {
+    "before": "20a14125940737849adfc6d5d16bee861c294d8d15a56631d4e651b12cdc9fb5",
+    "after": "cdbf794f6f9000d0e8ae7a3ab649e9a192c318d154467c29c3ab03292c0c9f17",
+    "changes": [
+      [
+        497,
+        [
+          "    (Complex.continuous_re.isOpen_preimage _ isOpen_Ioi).mem_nhds hPositive\n"
+        ],
+        [
+          "    (Complex.continuous_re.isOpen_preimage (Set.Ioi (0 : ℝ)) isOpen_Ioi).mem_nhds (show s ∈ Complex.re ⁻¹' Set.Ioi 0 from hPositive)\n"
+        ]
+      ],
+      [
+        547,
+        [
+          "        logDeriv (fun z : Complex => chi.LFunction z * chi.gammaFactor z) s :=\n"
+        ],
+        [
+          "        logDeriv (chi.LFunction * chi.gammaFactor) s :=\n"
+        ]
+      ],
+      [
+        1443,
+        [
+          "  exact logDeriv_prod hFactor (fun p hp =>\n"
+        ],
+        [
+          "  exact logDeriv_fun_prod (f := principalLevelCorrectionFactor) (x := s) hFactor (fun p hp =>\n"
+        ]
+      ]
+    ]
+  },
+  "Block11": {
+    "before": "cd2e0bf70f12dd3ae45bb2847c282f5d212c2ea911232846c8bd0e11d9b3a7f0",
+    "after": "b9e76c419398555453796b0c87bc158ecf8c6fc78f96ee3b7e111245e45a8764",
+    "changes": [
+      [
+        164,
+        [
+          "      (continuous_re.isOpen_preimage _ isOpen_Ioi).mem_nhds (by norm_num)\n"
+        ],
+        [
+          "      (continuous_re.isOpen_preimage (Set.Ioi (1 : ℝ)) isOpen_Ioi).mem_nhds (show (2 : ℂ) ∈ Complex.re ⁻¹' Set.Ioi 1 by change 1 < (2 : ℂ).re; norm_num)\n"
+        ]
+      ],
+      [
+        435,
+        [
+          "    congr 1\n"
+        ],
+        [
+          "    apply congrArg (fun z : ℝ => (N:ℝ) * z)\n"
+        ]
+      ],
+      [
+        450,
+        [
+          "        congr 1\n"
+        ],
+        [
+          "        apply congrArg (fun z : ℝ => (N:ℝ) * z)\n"
+        ]
+      ],
+      [
+        910,
+        [
+          "    (Complex.continuous_re.isOpen_preimage _ isOpen_Ioi).mem_nhds (by norm_num)\n"
+        ],
+        [
+          "    (Complex.continuous_re.isOpen_preimage (Set.Ioi (1 : ℝ)) isOpen_Ioi).mem_nhds (show (2 : ℂ) ∈ Complex.re ⁻¹' Set.Ioi 1 by change 1 < (2 : ℂ).re; norm_num)\n"
+        ]
+      ]
+    ]
+  },
+  "Block12": {
+    "before": "0fb7a7946197b8024b32216893e1b55d35d9c1d12c942a56d2d0ce68d85b89dc",
+    "after": "0fb7a7946197b8024b32216893e1b55d35d9c1d12c942a56d2d0ce68d85b89dc",
+    "changes": []
+  },
+  "Block13": {
+    "before": "ddf830e718b6639964c46b2f09ea026c1c635ecdc8d381a1afae1f180c35ca94",
+    "after": "6782d01e10dd36030ab9347a0bdaba7d0d74b9bdb3ec99f345842180b8d8e68c",
+    "changes": [
+      [
+        833,
+        [
+          "    exact Complex.continuous_re.isOpen_preimage _ isOpen_Ioi\n"
+        ],
+        [
+          "    exact Complex.continuous_re.isOpen_preimage (Set.Ioi (0:ℝ)) isOpen_Ioi\n"
+        ]
+      ],
+      [
+        846,
+        [
+          "    (Complex.continuous_re.isOpen_preimage _ isOpen_Ioi).mem_nhds (by norm_num)\n"
+        ],
+        [
+          "    (Complex.continuous_re.isOpen_preimage (Set.Ioi (1 : ℝ)) isOpen_Ioi).mem_nhds (show (2 : ℂ) ∈ Complex.re ⁻¹' Set.Ioi 1 by change 1 < (2 : ℂ).re; norm_num)\n"
+        ]
+      ]
+    ]
+  },
+  "Block14": {
+    "before": "25c709eb00a9f04dcacd2fb04119ab8336d9236cd93179a7a1300148026ad83b",
+    "after": "25c709eb00a9f04dcacd2fb04119ab8336d9236cd93179a7a1300148026ad83b",
+    "changes": []
+  },
+  "Block15": {
+    "before": "8d42a286ee6480140d81f1a9697c078f041cae76f893efb04fd75044ced25375",
+    "after": "8d42a286ee6480140d81f1a9697c078f041cae76f893efb04fd75044ced25375",
+    "changes": []
+  },
+  "Block16": {
+    "before": "614d6d67e110ff4f46d68cc2c1fa172179cd514175c3797a9e9bb132d0bde175",
+    "after": "614d6d67e110ff4f46d68cc2c1fa172179cd514175c3797a9e9bb132d0bde175",
+    "changes": []
+  },
+  "Block17": {
+    "before": "0e2df5af0a45ff4e72def5257ad78344b9ed175430faae0beae58b95d7c77736",
+    "after": "687dd3fcc4e34c49eb68abd7f6ab8cfa06717aeff01a32f4116502f2b9d7fee1",
+    "changes": [
+      [
+        2066,
+        [
+          "    (hne : forall t, Set.uIcc a b t ->\n"
+        ],
+        [
+          "    (hne : forall t, t ∈ Set.uIcc a b ->\n"
+        ]
+      ],
+      [
+        2120,
+        [
+          "    (hne : forall t, Set.uIcc a b t ->\n"
+        ],
+        [
+          "    (hne : forall t, t ∈ Set.uIcc a b ->\n"
+        ]
+      ],
+      [
+        2176,
+        [
+          "  have hbottom : forall t, Set.uIcc z.re w.re t ->\n"
+        ],
+        [
+          "  have hbottom : forall t, t ∈ Set.uIcc z.re w.re ->\n"
+        ]
+      ],
+      [
+        2181,
+        [
+          "  have htop : forall t, Set.uIcc z.re w.re t ->\n"
+        ],
+        [
+          "  have htop : forall t, t ∈ Set.uIcc z.re w.re ->\n"
+        ]
+      ],
+      [
+        2186,
+        [
+          "  have hright : forall t, Set.uIcc z.im w.im t ->\n"
+        ],
+        [
+          "  have hright : forall t, t ∈ Set.uIcc z.im w.im ->\n"
+        ]
+      ],
+      [
+        2191,
+        [
+          "  have hleft : forall t, Set.uIcc z.im w.im t ->\n"
+        ],
+        [
+          "  have hleft : forall t, t ∈ Set.uIcc z.im w.im ->\n"
+        ]
+      ]
+    ]
+  },
+  "Block18": {
+    "before": "29e9bc892824e0149c7c98273c4c252b524df3f7a23ad0717e18979416932916",
+    "after": "4af1aef4557ff4e0f81bb9a72a8f2f9bda33f07744394fefb3c863ee8fa0577d",
+    "changes": [
+      [
+        545,
+        [
+          "  have hw : Metric.ball (0 : Complex) R 0 := Metric.mem_ball_self hR\n"
+        ],
+        [
+          "  have hw : (0:ℂ) ∈ Metric.ball (0 : Complex) R := Metric.mem_ball_self hR\n"
+        ]
+      ],
+      [
+        832,
+        [
+          "    (htheta : Set.uIcc (-perronRightArcAngle c T)\n",
+          "      (perronRightArcAngle c T) theta) :\n"
+        ],
+        [
+          "    (htheta : theta ∈ Set.uIcc (-perronRightArcAngle c T)\n",
+          "      (perronRightArcAngle c T)) :\n"
+        ]
+      ],
+      [
+        1081,
+        [
+          "    (hzero : Not ((RectangleBorder z w) 0))\n"
+        ],
+        [
+          "    (hzero : Not ((0 ∈ RectangleBorder z w)))\n"
+        ]
+      ],
+      [
+        1083,
+        [
+          "      (RectangleBorder z w) p -> Ne (chi.LFunction p) 0) :\n"
+        ],
+        [
+          "      p ∈ RectangleBorder z w -> Ne (chi.LFunction p) 0) :\n"
+        ]
+      ],
+      [
+        1091,
+        [
+          "    change (RectangleBorder z w) p at hpBorder\n"
+        ],
+        [
+          "    change p ∈ RectangleBorder z w at hpBorder\n"
+        ]
+      ],
+      [
+        1399,
+        [
+          "    (htheta : Set.uIcc (perronRightArcAngle c T)\n",
+          "      (2 * Real.pi - perronRightArcAngle c T) theta) :\n"
+        ],
+        [
+          "    (htheta : theta ∈ Set.uIcc (perronRightArcAngle c T)\n",
+          "      (2 * Real.pi - perronRightArcAngle c T)) :\n"
+        ]
+      ],
+      [
+        1688,
+        [
+          "  have hVerticalMem (t : Real) : S (vertical t) := by\n"
+        ],
+        [
+          "  have hVerticalMem (t : Real) : vertical t ∈ S := by\n"
+        ]
+      ],
+      [
+        1711,
+        [
+          "      (htheta : Set.uIcc (-perronRightArcAngle c T)\n",
+          "        (perronRightArcAngle c T) theta) :\n",
+          "      S (perronRightArc c T theta) := by\n"
+        ],
+        [
+          "      (htheta : theta ∈ Set.uIcc (-perronRightArcAngle c T)\n",
+          "        (perronRightArcAngle c T)) :\n",
+          "      perronRightArc c T theta ∈ S := by\n"
+        ]
+      ],
+      [
+        1717,
+        [
+          "      (htheta : Set.uIcc (-perronRightArcAngle c T)\n",
+          "        (perronRightArcAngle c T) theta) :\n"
+        ],
+        [
+          "      (htheta : theta ∈ Set.uIcc (-perronRightArcAngle c T)\n",
+          "        (perronRightArcAngle c T)) :\n"
+        ]
+      ],
+      [
+        1874,
+        [
+          "    (hzero : Not (Membership.mem (RectangleBorder z w) 0)) :\n"
+        ],
+        [
+          "    (hzero : Not (0 ∈ RectangleBorder z w)) :\n"
+        ]
+      ],
+      [
+        1885,
+        [
+          "          apply hzero\n",
+          "          simpa [hs0] using hs))\n"
+        ],
+        [
+          "          exact hzero (hs0 ▸ hs)))\n"
+        ]
+      ],
+      [
+        2040,
+        [
+          "    (htheta : Set.uIcc (-perronRightArcAngle c T)\n",
+          "      (perronRightArcAngle c T) theta) :\n"
+        ],
+        [
+          "    (htheta : theta ∈ Set.uIcc (-perronRightArcAngle c T)\n",
+          "      (perronRightArcAngle c T)) :\n"
+        ]
+      ]
+    ]
+  },
+  "Block19": {
+    "before": "77223f08c624bd003d5308b5310ca275ea373c635e643b54129cec481755caf6",
+    "after": "2061b2d5f3dcd74bc83ae9415a06c4498bd4eb342a662525997701c51ad46492",
+    "changes": [
+      [
+        673,
+        [
+          "    (summable_norm_restrict_perronSeriesContinuousMap chi hx hc)\n"
+        ],
+        [
+          "    (a := -T) (b := T) (f := fun n => perronSeriesContinuousMap chi hx n hc)\n",
+          "    (summable_norm_restrict_perronSeriesContinuousMap chi hx (T := T) hc)\n"
+        ]
+      ],
+      [
+        952,
+        [
+          "    (hRe : forall u : Real, Set.uIcc a b u ->\n"
+        ],
+        [
+          "    (hRe : forall u : Real, u ∈ Set.uIcc a b ->\n"
+        ]
+      ],
+      [
+        954,
+        [
+          "    (hNonzero : forall u : Real, Set.uIcc a b u ->\n"
+        ],
+        [
+          "    (hNonzero : forall u : Real, u ∈ Set.uIcc a b ->\n"
+        ]
+      ],
+      [
+        957,
+        [
+          "    (hLog : forall u : Real, Set.uIcc a b u ->\n"
+        ],
+        [
+          "    (hLog : forall u : Real, u ∈ Set.uIcc a b ->\n"
+        ]
+      ],
+      [
+        989,
+        [
+          "      forall u : Real, Set.uIcc a b u ->\n"
+        ],
+        [
+          "      forall u : Real, u ∈ Set.uIcc a b ->\n"
+        ]
+      ],
+      [
+        1061,
+        [
+          "    (htheta : Set.uIcc (perronRightArcAngle c T)\n",
+          "      (2 * Real.pi - perronRightArcAngle c T) theta) :\n"
+        ],
+        [
+          "    (htheta : theta ∈ Set.uIcc (perronRightArcAngle c T)\n",
+          "      (2 * Real.pi - perronRightArcAngle c T)) :\n"
+        ]
+      ],
+      [
+        1293,
+        [
+          "      Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) u ->\n"
+        ],
+        [
+          "      u ∈ Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) ->\n"
+        ]
+      ],
+      [
+        1297,
+        [
+          "      Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) u ->\n"
+        ],
+        [
+          "      u ∈ Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) ->\n"
+        ]
+      ],
+      [
+        1309,
+        [
+          "      Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) u ->\n"
+        ],
+        [
+          "      u ∈ Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) ->\n"
+        ]
+      ],
+      [
+        1314,
+        [
+          "        Set.Icc (-(1 : Real) / 2) (optimizedPerronLine x) u := by\n"
+        ],
+        [
+          "        u ∈ Set.Icc (-(1 : Real) / 2) (optimizedPerronLine x) := by\n"
+        ]
+      ],
+      [
+        1355,
+        [
+          "      Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) u ->\n"
+        ],
+        [
+          "      u ∈ Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) ->\n"
+        ]
+      ],
+      [
+        1359,
+        [
+          "      Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) u ->\n"
+        ],
+        [
+          "      u ∈ Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) ->\n"
+        ]
+      ],
+      [
+        1371,
+        [
+          "      Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) u ->\n"
+        ],
+        [
+          "      u ∈ Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) ->\n"
+        ]
+      ],
+      [
+        1375,
+        [
+          "        Set.Icc (-(1 : Real) / 2) (optimizedPerronLine x) u := by\n"
+        ],
+        [
+          "        u ∈ Set.Icc (-(1 : Real) / 2) (optimizedPerronLine x) := by\n"
+        ]
+      ],
+      [
+        1479,
+        [
+          "      Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) u ->\n"
+        ],
+        [
+          "      u ∈ Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) ->\n"
+        ]
+      ],
+      [
+        1489,
+        [
+          "      Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) u ->\n"
+        ],
+        [
+          "      u ∈ Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) ->\n"
+        ]
+      ],
+      [
+        1772,
+        [
+          "open Complex\n"
+        ],
+        [
+          "open _root_.Complex\n"
+        ]
+      ]
+    ]
+  },
+  "Block20": {
+    "before": "05a9833075468204298ca6b0b41bbf2286121674a48e8edda2045d2d680e09e6",
+    "after": "4a7ae114f7296a9aa074163cd4634f5e18960bff338c7e25ca742698b7ea7cc9",
+    "changes": [
+      [
+        427,
+        [
+          "  simp [retainedCriticalZeroIndices]\n"
+        ],
+        [
+          "  simp only [retainedCriticalZeroIndices,Finset.mem_filter]\n"
+        ]
+      ],
+      [
+        527,
+        [
+          "    Not ((retainedCriticalZeroIndices chi T exceptional :\n",
+          "      Set (SymmetricCompletedZeroIndex chi)) p)\n"
+        ],
+        [
+          "    p ∉ retainedCriticalZeroIndices chi T exceptional\n"
+        ]
+      ],
+      [
+        534,
+        [
+          "    (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :\n",
+          "        Set (SymmetricCompletedZeroIndex chi)) p <->\n",
+          "      And\n",
+          "        ((retainedCriticalZeroIndices chi Tprime exceptional :\n",
+          "          Set (SymmetricCompletedZeroIndex chi)) p)\n",
+          "        (Not ((retainedCriticalZeroIndices chi T exceptional :\n",
+          "          Set (SymmetricCompletedZeroIndex chi)) p)) := by\n"
+        ],
+        [
+          "    p ∈ retainedCriticalZeroCutoffDifference chi T Tprime exceptional ↔\n",
+          "      p ∈ retainedCriticalZeroIndices chi Tprime exceptional ∧\n",
+          "        p ∉ retainedCriticalZeroIndices chi T exceptional := by\n"
+        ]
+      ],
+      [
+        542,
+        [
+          "  unfold retainedCriticalZeroCutoffDifference\n",
+          "  have hForward :\n",
+          "      ((retainedCriticalZeroIndices chi Tprime exceptional).filter\n",
+          "          (fun q => Not ((retainedCriticalZeroIndices chi T exceptional :\n",
+          "            Set (SymmetricCompletedZeroIndex chi)) q)) :\n",
+          "        Set (SymmetricCompletedZeroIndex chi)) p ->\n",
+          "        And\n",
+          "          ((retainedCriticalZeroIndices chi Tprime exceptional :\n",
+          "            Set (SymmetricCompletedZeroIndex chi)) p)\n",
+          "          (Not ((retainedCriticalZeroIndices chi T exceptional :\n",
+          "            Set (SymmetricCompletedZeroIndex chi)) p)) :=\n",
+          "    fun hp => Finset.mem_filter.mp hp\n",
+          "  have hBackward :\n",
+          "      And\n",
+          "          ((retainedCriticalZeroIndices chi Tprime exceptional :\n",
+          "            Set (SymmetricCompletedZeroIndex chi)) p)\n",
+          "          (Not ((retainedCriticalZeroIndices chi T exceptional :\n",
+          "            Set (SymmetricCompletedZeroIndex chi)) p)) ->\n",
+          "        ((retainedCriticalZeroIndices chi Tprime exceptional).filter\n",
+          "          (fun q => Not ((retainedCriticalZeroIndices chi T exceptional :\n",
+          "            Set (SymmetricCompletedZeroIndex chi)) q)) :\n",
+          "          Set (SymmetricCompletedZeroIndex chi)) p :=\n",
+          "    fun hp => Finset.mem_filter.mpr hp\n",
+          "  exact Iff.intro hForward hBackward\n"
+        ],
+        [
+          "  simp only [retainedCriticalZeroCutoffDifference,Finset.mem_filter]\n"
+        ]
+      ],
+      [
+        835,
+        [
+          "    (Union.union (retainedCriticalZeroValues chi T exceptional)\n"
+        ],
+        [
+          "    ((retainedCriticalZeroValues chi T exceptional) ∪\n"
+        ]
+      ],
+      [
+        1151,
+        [
+          "      (Union.union (retainedCriticalZeroValues chi T exceptional)\n"
+        ],
+        [
+          "      ((retainedCriticalZeroValues chi T exceptional) ∪\n"
+        ]
+      ]
+    ]
+  },
+  "Block21": {
+    "before": "b91cc80e6ccf631cd34cfd137e5241ed0c8d80a5914978c40413f5f87ab29641",
+    "after": "239e4933e120fac009d11f27ca90bd44ac3f0c53448eb66f362ced767cdfbece",
+    "changes": [
+      [
+        141,
+        [
+          "    Not ((RectangleBorder\n"
+        ],
+        [
+          "    Not (Membership.mem (RectangleBorder\n"
+        ]
+      ],
+      [
+        1863,
+        [
+          "      exact mul_le_mul_of_nonneg_left (by simpa using hInner)\n"
+        ],
+        [
+          "      rw [show ArithmeticFunction.vonMangoldt n / ((n : Real) ^ c) =\n",
+          "        ArithmeticFunction.vonMangoldt n * (1 / ((n : Real) ^ c)) by rw [mul_one_div]]\n",
+          "      exact mul_le_mul_of_nonneg_left hInner\n"
+        ]
+      ]
+    ]
+  },
+  "Block22": {
+    "before": "fb74994b7e24af05bb12333fd220e9b4c513501f16b388e3d348cd2543c30244",
+    "after": "776deabcb616db94aa033dbbe2d811daf6a6614124fbb4dbcebff1799fc09661",
+    "changes": [
+      [
+        999,
+        [
+          "    (hzero : Not ((RectangleBorder (explicitFormulaContourLowerLeft U T)\n"
+        ],
+        [
+          "    (hzero : Not (Membership.mem (RectangleBorder (explicitFormulaContourLowerLeft U T)\n"
+        ]
+      ],
+      [
+        1994,
+        [
+          "      (isOpen_lt continuous_const Complex.continuous_re).mem_nhds hs]\n"
+        ],
+        [
+          "      (isOpen_lt (show Continuous (fun _ : Complex => (1 : Real)) from continuous_const) Complex.continuous_re).mem_nhds hs]\n"
+        ]
+      ]
+    ]
+  },
+  "Block23": {
+    "before": "77a0b64281f7008ec39bd5f308c732d4001a0dd28ccefaf02fd2060a98b3b3d0",
+    "after": "19c606c766017fae6962e6c4cedbe7d3bc17974f95478ce99fcb736ff31deb56",
+    "changes": [
+      [
+        2001,
+        [
+          "    Set.Ioo 0 1 (symmetricCompletedZeroValue p).re := by\n"
+        ],
+        [
+          "    (symmetricCompletedZeroValue p).re ∈ Set.Ioo 0 1 := by\n"
+        ]
+      ]
+    ]
+  },
+  "Block24": {
+    "before": "132a3ea7cf60df9c35b94d2088c9c9e851e7ef4dc1af53c5b347000fce8d6c63",
+    "after": "c0ffd12e398afc4a99efc95d783fcd12e08c8770d08a8b1adad6c048117eb184",
+    "changes": [
+      [
+        629,
+        [
+          "    ((Complex.hasDerivAt_exp (Polynomial.eval z P)).comp z\n",
+          "      (P.hasDerivAt z)).differentiableAt\n"
+        ],
+        [
+          "    (P.hasDerivAt z).differentiableAt.cexp\n"
+        ]
+      ],
+      [
+        1251,
+        [
+          "    (hrho : (retainedCriticalZeroValues chi T exceptional : Set Complex) rho) :\n"
+        ],
+        [
+          "    (hrho : Membership.mem (retainedCriticalZeroValues chi T exceptional : Set Complex) rho) :\n"
+        ]
+      ],
+      [
+        1256,
+        [
+          "  have hp : (retainedCriticalZeroIndices chi T exceptional :\n"
+        ],
+        [
+          "  have hp : Membership.mem (retainedCriticalZeroIndices chi T exceptional :\n"
+        ]
+      ],
+      [
+        1296,
+        [
+          "    (retainedCriticalZeroValues chi T e : Set Complex) rho <->\n",
+          "      And ((retainedCriticalZeroValues chi T none : Set Complex) rho)\n"
+        ],
+        [
+          "    Membership.mem (retainedCriticalZeroValues chi T e : Set Complex) rho <->\n",
+          "      And (Membership.mem (retainedCriticalZeroValues chi T none : Set Complex) rho)\n"
+        ]
+      ],
+      [
+        1300,
+        [
+          "  have hForward : (retainedCriticalZeroValues chi T e : Set Complex) rho ->\n",
+          "      And ((retainedCriticalZeroValues chi T none : Set Complex) rho)\n"
+        ],
+        [
+          "  have hForward : Membership.mem (retainedCriticalZeroValues chi T e : Set Complex) rho ->\n",
+          "      And (Membership.mem (retainedCriticalZeroValues chi T none : Set Complex) rho)\n"
+        ]
+      ],
+      [
+        1306,
+        [
+          "    have hp : (retainedCriticalZeroIndices chi T e :\n"
+        ],
+        [
+          "    have hp : Membership.mem (retainedCriticalZeroIndices chi T e :\n"
+        ]
+      ],
+      [
+        1310,
+        [
+          "    have hpNone : (retainedCriticalZeroIndices chi T none :\n"
+        ],
+        [
+          "    have hpNone : Membership.mem (retainedCriticalZeroIndices chi T none :\n"
+        ]
+      ],
+      [
+        1313,
+        [
+          "    have hNone : (retainedCriticalZeroValues chi T none : Set Complex) rho :=\n"
+        ],
+        [
+          "    have hNone : Membership.mem (retainedCriticalZeroValues chi T none : Set Complex) rho :=\n"
+        ]
+      ],
+      [
+        1319,
+        [
+          "  have hBackward : And ((retainedCriticalZeroValues chi T none : Set Complex) rho)\n",
+          "      (IsRetainedZero e rho) -> (retainedCriticalZeroValues chi T e : Set Complex) rho := by\n"
+        ],
+        [
+          "  have hBackward : And (Membership.mem (retainedCriticalZeroValues chi T none : Set Complex) rho)\n",
+          "      (IsRetainedZero e rho) -> Membership.mem (retainedCriticalZeroValues chi T e : Set Complex) rho := by\n"
+        ]
+      ],
+      [
+        1324,
+        [
+          "    have hp : (retainedCriticalZeroIndices chi T none :\n"
+        ],
+        [
+          "    have hp : Membership.mem (retainedCriticalZeroIndices chi T none :\n"
+        ]
+      ],
+      [
+        1331,
+        [
+          "    have hpKept : (retainedCriticalZeroIndices chi T e :\n"
+        ],
+        [
+          "    have hpKept : Membership.mem (retainedCriticalZeroIndices chi T e :\n"
+        ]
+      ],
+      [
+        1377,
+        [
+          "    (retainedCriticalZeroBand chi T exceptional k :\n"
+        ],
+        [
+          "    Membership.mem (retainedCriticalZeroBand chi T exceptional k :\n"
+        ]
+      ],
+      [
+        1380,
+        [
+          "        ((retainedCriticalZeroIndices chi T exceptional :\n"
+        ],
+        [
+          "        (Membership.mem (retainedCriticalZeroIndices chi T exceptional :\n"
+        ]
+      ],
+      [
+        1388,
+        [
+          "      ((retainedCriticalZeroIndices chi T exceptional).filter\n"
+        ],
+        [
+          "      Membership.mem ((retainedCriticalZeroIndices chi T exceptional).filter\n"
+        ]
+      ],
+      [
+        1395,
+        [
+          "        ((retainedCriticalZeroIndices chi T exceptional :\n"
+        ],
+        [
+          "        (Membership.mem (retainedCriticalZeroIndices chi T exceptional :\n"
+        ]
+      ],
+      [
+        1403,
+        [
+          "        ((retainedCriticalZeroIndices chi T exceptional :\n"
+        ],
+        [
+          "        (Membership.mem (retainedCriticalZeroIndices chi T exceptional :\n"
+        ]
+      ],
+      [
+        1408,
+        [
+          "      ((retainedCriticalZeroIndices chi T exceptional).filter\n"
+        ],
+        [
+          "      Membership.mem ((retainedCriticalZeroIndices chi T exceptional).filter\n"
+        ]
+      ],
+      [
+        1443,
+        [
+          "      (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :\n"
+        ],
+        [
+          "      Membership.mem (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :\n"
+        ]
+      ],
+      [
+        1565,
+        [
+          "    (hp : (retainedCriticalZeroIndices chi T exceptional :\n"
+        ],
+        [
+          "    (hp : Membership.mem (retainedCriticalZeroIndices chi T exceptional :\n"
+        ]
+      ],
+      [
+        1567,
+        [
+          "    (retainedCriticalZeroBand chi T exceptional\n"
+        ],
+        [
+          "    Membership.mem (retainedCriticalZeroBand chi T exceptional\n"
+        ]
+      ],
+      [
+        1589,
+        [
+          "    (hp : (retainedCriticalZeroIndices chi T exceptional :\n"
+        ],
+        [
+          "    (hp : Membership.mem (retainedCriticalZeroIndices chi T exceptional :\n"
+        ]
+      ],
+      [
+        1659,
+        [
+          "    have hStrip : Set.Ioo 0 1 (symmetricCompletedZeroValue p).re :=\n"
+        ],
+        [
+          "    have hStrip : (symmetricCompletedZeroValue p).re ∈ Set.Ioo 0 1 :=\n"
+        ]
+      ],
+      [
+        1718,
+        [
+          "    (hrho : (retainedCriticalZeroValues chi T exceptional : Set Complex) rho) :\n",
+          "    (retainedCriticalZeroValues psi T exceptional : Set Complex) rho := by\n"
+        ],
+        [
+          "    (hrho : Membership.mem (retainedCriticalZeroValues chi T exceptional : Set Complex) rho) :\n",
+          "    Membership.mem (retainedCriticalZeroValues psi T exceptional : Set Complex) rho := by\n"
+        ]
+      ],
+      [
+        1723,
+        [
+          "  have hp : (retainedCriticalZeroIndices chi T exceptional :\n"
+        ],
+        [
+          "  have hp : Membership.mem (retainedCriticalZeroIndices chi T exceptional :\n"
+        ]
+      ],
+      [
+        1736,
+        [
+          "  have hqTruncated : (criticalStripZeroTruncation psi T :\n"
+        ],
+        [
+          "  have hqTruncated : Membership.mem (criticalStripZeroTruncation psi T :\n"
+        ]
+      ],
+      [
+        1747,
+        [
+          "  have hqRetained : (retainedCriticalZeroIndices psi T exceptional :\n"
+        ],
+        [
+          "  have hqRetained : Membership.mem (retainedCriticalZeroIndices psi T exceptional :\n"
+        ]
+      ],
+      [
+        1801,
+        [
+          "    (hp : (retainedCriticalZeroBand chi T exceptional k :\n"
+        ],
+        [
+          "    (hp : Membership.mem (retainedCriticalZeroBand chi T exceptional k :\n"
+        ]
+      ],
+      [
+        1804,
+        [
+          "      ((zeroHeightWindow (chi := chi) (k : Real)) p)\n",
+          "      ((zeroHeightWindow (chi := chi) (-(k : Real))) p) := by\n"
+        ],
+        [
+          "      (Membership.mem (zeroHeightWindow (chi := chi) (k : Real)) p)\n",
+          "      (Membership.mem (zeroHeightWindow (chi := chi) (-(k : Real))) p) := by\n"
+        ]
+      ],
+      [
+        1879,
+        [
+          "          (retainedCriticalZeroIndices chi T exceptional :\n"
+        ],
+        [
+          "          Membership.mem (retainedCriticalZeroIndices chi T exceptional :\n"
+        ]
+      ],
+      [
+        1936,
+        [
+          "    (hp : (retainedCriticalZeroBand chi T exceptional k :\n"
+        ],
+        [
+          "    (hp : Membership.mem (retainedCriticalZeroBand chi T exceptional k :\n"
+        ]
+      ],
+      [
+        1979,
+        [
+          "    (hIncluded : forall rho : Complex, (exceptionalZeroValues e : Set Complex) rho ->\n",
+          "      (retainedCriticalZeroValues chi T none : Set Complex) rho) :\n"
+        ],
+        [
+          "    (hIncluded : forall rho : Complex, Membership.mem (exceptionalZeroValues e : Set Complex) rho ->\n",
+          "      Membership.mem (retainedCriticalZeroValues chi T none : Set Complex) rho) :\n"
+        ]
+      ],
+      [
+        1982,
+        [
+          "      Union.union (retainedCriticalZeroValues chi T e) (exceptionalZeroValues e) := by\n"
+        ],
+        [
+          "      (retainedCriticalZeroValues chi T e) ∪ (exceptionalZeroValues e) := by\n"
+        ]
+      ]
+    ]
+  },
+  "Block25": {
+    "before": "a44b50c4e70eaf8b8891dd34a67e9e74193496c260546d70fd92d26919ac93d7",
+    "after": "e6f60056e077fed198891e139a60584b265bf75f8c1b6532d04c7099fc203ee8",
+    "changes": [
+      [
+        80,
+        [
+          "      (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :\n"
+        ],
+        [
+          "      Membership.mem (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :\n"
+        ]
+      ],
+      [
+        83,
+        [
+          "      (zeroHeightWindow (chi := chi) (T + 1 / 2) p)\n",
+          "      (zeroHeightWindow (chi := chi) (-(T + 1 / 2)) p) := by\n"
+        ],
+        [
+          "      (Membership.mem (zeroHeightWindow (chi := chi) (T + 1 / 2)) p)\n",
+          "      (Membership.mem (zeroHeightWindow (chi := chi) (-(T + 1 / 2))) p) := by\n"
+        ]
+      ],
+      [
+        169,
+        [
+          "          (retainedCriticalZeroIndices chi T exceptional :\n"
+        ],
+        [
+          "          Membership.mem (retainedCriticalZeroIndices chi T exceptional :\n"
+        ]
+      ],
+      [
+        208,
+        [
+          "    (retainedCriticalZeroValues chi T none : Set Complex) rho := by\n"
+        ],
+        [
+          "    Membership.mem (retainedCriticalZeroValues chi T none : Set Complex) rho := by\n"
+        ]
+      ],
+      [
+        213,
+        [
+          "  have hp : (criticalStripZeroTruncation chi T :\n"
+        ],
+        [
+          "  have hp : Membership.mem (criticalStripZeroTruncation chi T :\n"
+        ]
+      ],
+      [
+        216,
+        [
+          "  have hpNone : (retainedCriticalZeroIndices chi T none :\n"
+        ],
+        [
+          "  have hpNone : Membership.mem (retainedCriticalZeroIndices chi T none :\n"
+        ]
+      ],
+      [
+        346,
+        [
+          "          ((retainedCriticalZeroIndices chi Tprime exceptional :\n"
+        ],
+        [
+          "          (Membership.mem (retainedCriticalZeroIndices chi Tprime exceptional :\n"
+        ]
+      ],
+      [
+        348,
+        [
+          "          (Not ((retainedCriticalZeroIndices chi T exceptional :\n"
+        ],
+        [
+          "          (Not (Membership.mem (retainedCriticalZeroIndices chi T exceptional :\n"
+        ]
+      ],
+      [
+        350,
+        [
+          "        (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :\n"
+        ],
+        [
+          "        Membership.mem (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :\n"
+        ]
+      ],
+      [
+        456,
+        [
+          "    (hp : (retainedCriticalZeroIndices chi T e : Set (SymmetricCompletedZeroIndex chi)) p) :\n"
+        ],
+        [
+          "    (hp : Membership.mem (retainedCriticalZeroIndices chi T e : Set (SymmetricCompletedZeroIndex chi)) p) :\n"
+        ]
+      ],
+      [
+        521,
+        [
+          "      (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :\n"
+        ],
+        [
+          "      Membership.mem (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :\n"
+        ]
+      ],
+      [
+        610,
+        [
+          "      (hp : (retainedCriticalZeroIndices chi T e :\n"
+        ],
+        [
+          "      (hp : Membership.mem (retainedCriticalZeroIndices chi T e :\n"
+        ]
+      ],
+      [
+        801,
+        [
+          "            (diff : Set (SymmetricCompletedZeroIndex chi)) p := hp\n"
+        ],
+        [
+          "            Membership.mem (diff : Set (SymmetricCompletedZeroIndex chi)) p := hp\n"
+        ]
+      ],
+      [
+        845,
+        [
+          "    And ((retainedCriticalZeroValues chi T none : Set Complex) beta)\n",
+          "      ((retainedCriticalZeroValues chi T none : Set Complex) (1 - beta)) := by\n"
+        ],
+        [
+          "    And (Membership.mem (retainedCriticalZeroValues chi T none : Set Complex) beta)\n",
+          "      (Membership.mem (retainedCriticalZeroValues chi T none : Set Complex) (1 - beta)) := by\n"
+        ]
+      ],
+      [
+        904,
+        [
+          "      Union.union (retainedCriticalZeroValues chi T (some beta))\n"
+        ],
+        [
+          "      (retainedCriticalZeroValues chi T (some beta)) ∪\n"
+        ]
+      ],
+      [
+        1403,
+        [
+          "    simpa [hpValue] using hpData.2\n"
+        ],
+        [
+          "    simpa only [hpValue] using hpData.2\n"
+        ]
+      ],
+      [
+        1424,
+        [
+          "        simpa [hqValue] using hrhoRetained\n"
+        ],
+        [
+          "        simpa only [hqValue] using hrhoRetained\n"
+        ]
+      ],
+      [
+        1471,
+        [
+          "    (hp : (retainedCriticalZeroIndices chi T exceptional :\n"
+        ],
+        [
+          "    (hp : Membership.mem (retainedCriticalZeroIndices chi T exceptional :\n"
+        ]
+      ],
+      [
+        1473,
+        [
+          "    (retainedCriticalZeroIndices chi T exceptional :\n"
+        ],
+        [
+          "    Membership.mem (retainedCriticalZeroIndices chi T exceptional :\n"
+        ]
+      ],
+      [
+        1486,
+        [
+          "    simpa [symmetricCompletedZeroValue] using hpData.2\n"
+        ],
+        [
+          "    simpa only [symmetricCompletedZeroValue] using hpData.2\n"
+        ]
+      ],
+      [
+        1521,
+        [
+          "      (criticalStripZeroTruncation chi T :\n"
+        ],
+        [
+          "      Membership.mem (criticalStripZeroTruncation chi T :\n"
+        ]
+      ],
+      [
+        1530,
+        [
+          "        (by simpa [symmetricCompletedZeroValue] using\n"
+        ],
+        [
+          "        (by simpa only [symmetricCompletedZeroValue] using\n"
+        ]
+      ],
+      [
+        1579,
+        [
+          "    (hp : (retainedCriticalZeroIndices chi T exceptional :\n"
+        ],
+        [
+          "    (hp : Membership.mem (retainedCriticalZeroIndices chi T exceptional :\n"
+        ]
+      ],
+      [
+        1587,
+        [
+          "      (retainedCriticalZeroIndices chi T exceptional :\n"
+        ],
+        [
+          "      Membership.mem (retainedCriticalZeroIndices chi T exceptional :\n"
+        ]
+      ],
+      [
+        1609,
+        [
+          "    simpa [symmetricCompletedZeroValue] using hpReflectedData.2\n"
+        ],
+        [
+          "    simpa only [symmetricCompletedZeroValue] using hpReflectedData.2\n"
+        ]
+      ],
+      [
+        1703,
+        [
+          "    (hp : (retainedCriticalZeroIndices chi T exceptional :\n"
+        ],
+        [
+          "    (hp : Membership.mem (retainedCriticalZeroIndices chi T exceptional :\n"
+        ]
+      ],
+      [
+        1785,
+        [
+          "    (hp : (retainedCriticalZeroBand chi T exceptional 0 :\n"
+        ],
+        [
+          "    (hp : Membership.mem (retainedCriticalZeroBand chi T exceptional 0 :\n"
+        ]
+      ],
+      [
+        1899,
+        [
+          "          (retainedCriticalZeroBand chi T exceptional 0 :\n"
+        ],
+        [
+          "          Membership.mem (retainedCriticalZeroBand chi T exceptional 0 :\n"
+        ]
+      ]
+    ]
+  },
+  "Block26": {
+    "before": "a3ee3879e95ed1b2efba808614adc29183fae1f41f1036d008e80f238980aee2",
+    "after": "8e4c146d5eb10244ee2a4cb4f7acfca9094e61b4a76175b36ac906f4eb946d87",
+    "changes": [
+      [
+        75,
+        [
+          "    (hp : (RectangleBorder\n"
+        ],
+        [
+          "    (hp : Membership.mem (RectangleBorder\n"
+        ]
+      ],
+      [
+        604,
+        [
+          "  have hZero : Not ((RectangleBorder z w) 0) := by\n"
+        ],
+        [
+          "  have hZero : Not (Membership.mem (RectangleBorder z w) 0) := by\n"
+        ]
+      ],
+      [
+        608,
+        [
+          "      (RectangleBorder z w) p -> Ne (chi.LFunction p) 0 := by\n"
+        ],
+        [
+          "      Membership.mem (RectangleBorder z w) p -> Ne (chi.LFunction p) 0 := by\n"
+        ]
+      ],
+      [
+        885,
+        [
+          "    have hStrip : Set.Ioo 0 1 (symmetricCompletedZeroValue p).re :=\n"
+        ],
+        [
+          "    have hStrip : (symmetricCompletedZeroValue p).re ∈ Set.Ioo 0 1 :=\n"
+        ]
+      ],
+      [
+        1573,
+        [
+          "      have hStrip : Set.Ioo 0 1 rho.re := by\n"
+        ],
+        [
+          "      have hStrip : rho.re ∈ Set.Ioo 0 1 := by\n"
+        ]
+      ],
+      [
+        1850,
+        [
+          "  let forbidden : Finset Real := Union.union posOrdinates negOrdinates\n"
+        ],
+        [
+          "  let forbidden : Finset Real := posOrdinates ∪ negOrdinates\n"
+        ]
+      ]
+    ]
+  },
+  "Block27": {
+    "before": "7ada07f676c123102b0d37b71fae93c6a6c9008be9cac336d20750ea9799b0b5",
+    "after": "9c100fcfb887dfa2e9856961aa27a8ed2b220726b41cbd9380c43951abd1b26b",
+    "changes": [
+      [
+        113,
+        [
+          "    have hStrip : Set.Ioo 0 1 rho.re := by\n"
+        ],
+        [
+          "    have hStrip : rho.re ∈ Set.Ioo 0 1 := by\n"
+        ]
+      ],
+      [
+        137,
+        [
+          "  have hStrip : Set.Ioo 0 1 rho.re := by\n"
+        ],
+        [
+          "  have hStrip : rho.re ∈ Set.Ioo 0 1 := by\n"
+        ]
+      ],
+      [
+        530,
+        [
+          "        (band : Set (SymmetricCompletedZeroIndex chi)) p ->\n",
+          "          combined p := by\n"
+        ],
+        [
+          "        Membership.mem (band : Set (SymmetricCompletedZeroIndex chi)) p ->\n",
+          "          p ∈ combined := by\n"
+        ]
+      ],
+      [
+        533,
+        [
+          "    change Or (pos p) (neg p)\n"
+        ],
+        [
+          "    change Or (p ∈ pos) (p ∈ neg)\n"
+        ]
+      ],
+      [
+        865,
+        [
+          "      forall p, (diff : Set (SymmetricCompletedZeroIndex chi)) p ->\n",
+          "        combined p := by\n"
+        ],
+        [
+          "      forall p, Membership.mem (diff : Set (SymmetricCompletedZeroIndex chi)) p ->\n",
+          "        p ∈ combined := by\n"
+        ]
+      ],
+      [
+        868,
+        [
+          "    change Or (pos p) (neg p)\n"
+        ],
+        [
+          "    change Or (p ∈ pos) (p ∈ neg)\n"
+        ]
+      ],
+      [
+        959,
+        [
+          "          (retainedCriticalZeroBand chi T exceptional k :\n"
+        ],
+        [
+          "          Membership.mem (retainedCriticalZeroBand chi T exceptional k :\n"
+        ]
+      ]
+    ]
+  },
+  "Block28": {
+    "before": "41c6ce2c75ced60f1465a0905fc2d43d71df4268de8480fa22b2dd58ea355e37",
+    "after": "d98a3bbaf104bd8e6526c11cdbdb9347505ee7348e73da576104c3e7e909ec31",
+    "changes": [
+      [
+        1852,
+        [
+          "    (hzero : Not ((RectangleBorder (explicitFormulaContourLowerLeft U T)\n"
+        ],
+        [
+          "    (hzero : Not (Membership.mem (RectangleBorder (explicitFormulaContourLowerLeft U T)\n"
+        ]
+      ],
+      [
+        1918,
+        [
+          "  have hZero : Not ((RectangleBorder z w) 0) := by\n"
+        ],
+        [
+          "  have hZero : Not (Membership.mem (RectangleBorder z w) 0) := by\n"
+        ]
+      ],
+      [
+        1922,
+        [
+          "      (RectangleBorder z w) p -> Ne (chi.LFunction p) 0 := by\n"
+        ],
+        [
+          "      Membership.mem (RectangleBorder z w) p -> Ne (chi.LFunction p) 0 := by\n"
+        ]
+      ]
+    ]
+  },
+  "Block29": {
+    "before": "2ecab0c99db2351fb578eb3dc9f9fc96d32e2510c8329e369d48d22b14e53821",
+    "after": "2ecab0c99db2351fb578eb3dc9f9fc96d32e2510c8329e369d48d22b14e53821",
+    "changes": []
+  },
+  "Block30": {
+    "before": "7663b45373d9ad25464a1c9a924430ce60addc12a4611e66dd2a644b29c45a73",
+    "after": "67a5b42373bc9b85cb5f2add45c0b18d75ddde904b6c241b4c59a114426836f6",
+    "changes": [
+      [
+        295,
+        [],
+        [
+          "\n",
+          "#print axioms BombieriVinogradov.bombieriVinogradov\n"
+        ]
+      ]
+    ]
+  }
+}

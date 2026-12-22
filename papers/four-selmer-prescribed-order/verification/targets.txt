@@ -1,0 +1,17 @@
+FourSelmer.Split.actual_entries
+FourSelmer.Pick.marked_replacement
+FourSelmer.Completions.assemble
+FourSelmer.Completions.gap_two
+FourSelmer.PrimeSample.intro_theorem
+FourSelmer.Signed.half_density
+FourSelmer.Completions.single_level
+FourSelmer.Pick.mixed_rank_and_replacement
+FourSelmer.Arc.Smooth.quadrics
+FourSelmer.Chart.Observe.variation_iff
+FourSelmer.Chart.Observe.events
+FourSelmer.Pick.curve_variation
+FourSelmer.Pick.general_law
+FourSelmer.Pick.all_distributions
+FourSelmer.affine_clique_closed
+FourSelmer.Place.same_norm_fixed_branch
+FourSelmer.Place.short_any_point

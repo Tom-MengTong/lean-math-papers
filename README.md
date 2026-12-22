@@ -1,8 +1,14 @@
 # Lean proofs for mathematics papers
 
-This repository collects the Lean 4 companions to papers by Meng Tong and collaborators. Each paper has its own directory with pinned Lean toolchains and Lake manifests. Its guide matches the statements in the paper to the declarations that check them.
+This repository collects the Lean 4 companions to papers by Meng Tong and collaborators. Each paper has its own directory with a pinned Lean toolchain and build instructions. Its guide matches the statements in the paper to the declarations that check them.
 
 ## Papers
+
+### Four-Selmer groups of prescribed order in sparse families of quadratic twists
+
+[Proof guide](papers/four-selmer-prescribed-order/README.md) · [Main result](papers/four-selmer-prescribed-order/gaussian/NZExplicit.lean) · [Axiom queries](papers/four-selmer-prescribed-order/verification/AllResults.lean)
+
+Lean checks the sparse-family laws under their stated local hypotheses. The comparison with natural twists in Section 10 takes a specialization of Smith's distribution theorem as an explicit hypothesis.
 
 ### Universal relations among Cassels–Tate pairings of simultaneous quadratic twists
 

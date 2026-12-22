@@ -1,0 +1,350 @@
+{
+  "PrimeNumberTheoremAnd/PrimeNumberTheoremAnd/EulerMaclaurin.lean": {
+    "before": "a1def4a9f8f0b36864c5d480db137c1d86be3db1a47b67ae151e587a99167146",
+    "after": "276a60e57ccc60c5bb22ea72fea6c694485c173ac26e02aa167d66fb4da09273",
+    "changes": [
+      [
+        1,
+        [],
+        [
+          "public import Mathlib.MeasureTheory.Function.Floor\n"
+        ]
+      ]
+    ]
+  },
+  "PrimeNumberTheoremAnd/PrimeNumberTheoremAnd/IEANTN/HadamardLogDerivative.lean": {
+    "before": "6eabf43f49de0e5496aceff0361e1c9b39246c610f48811496bf12bd352dda19",
+    "after": "e675abfa5ef400adca63951805a63de5ad500f53917b42059b587bce62ddfb22",
+    "changes": [
+      [
+        133,
+        [],
+        [
+          "  rw [show (fun z : ℂ => ∏ α ∈ A, centeredHadamardOrbitBlock w₀ α z) =\n",
+          "      ∏ α ∈ A, centeredHadamardOrbitBlock w₀ α by ext z; simp [Finset.prod_apply]]\n"
+        ]
+      ],
+      [
+        213,
+        [],
+        [
+          "  change logDeriv (zetaPoleFactor * zetaPiFactor * zetaGammaFactor * riemannZeta) s = _\n"
+        ]
+      ]
+    ]
+  },
+  "PrimeNumberTheoremAnd/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CanonicalProduct.lean": {
+    "before": "78e93bcdf6608ad00c46271dd3a7ee12b050a82f66902ecec3c3bc6239584b2a",
+    "after": "ed670361935209611be7124434268f2cb3643468ce48bc856582a4b6bf5b3800",
+    "changes": [
+      [
+        121,
+        [
+          "  rw [hE, logDeriv_mul z hf (exp_ne_zero (z / a)) (by fun_prop) (by fun_prop)]\n"
+        ],
+        [
+          "  rw [hE]\n",
+          "  change logDeriv ((fun w : ℂ => 1 - w / a) * (fun w => exp (w / a))) z = _\n",
+          "  rw [logDeriv_mul z hf (exp_ne_zero (z / a)) (by fun_prop) (by fun_prop)]\n"
+        ]
+      ]
+    ]
+  },
+  "PrimeNumberTheoremAnd/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanBound.lean": {
+    "before": "c6c28af66a769faee17ef9eca6fc7b445d2c955ca888851232ce9a96e2372ca8",
+    "after": "61fa8c8e8cc7bf8113c802e8d5f16dc72e3c7efe8fc81ca486d7ca0e1b607855",
+    "changes": [
+      [
+        6,
+        [],
+        [
+          "public import Mathlib.Analysis.Calculus.Deriv.MeanValue\n",
+          "public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic\n",
+          "public import Mathlib.Analysis.SpecialFunctions.ExpDeriv\n"
+        ]
+      ],
+      [
+        139,
+        [
+          "  exact Real.posLog_le_posLog (by positivity) hdiv\n"
+        ],
+        [
+          "  exact Real.posLog_le_posLog (le_trans (by norm_num : (-1 : ℝ) ≤ 0) (by positivity)) hdiv\n"
+        ]
+      ],
+      [
+        169,
+        [
+          "    Real.posLog_le_posLog (by positivity) hfrac\n"
+        ],
+        [
+          "    Real.posLog_le_posLog (le_trans (by norm_num : (-1 : ℝ) ≤ 0) (by positivity)) hfrac\n"
+        ]
+      ]
+    ]
+  },
+  "PrimeNumberTheoremAnd/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanProductBound.lean": {
+    "before": "2ef5619ae5b7b7801851c2f53e7aaf6ca719395328a0cb77277bc96a62890840",
+    "after": "d7b3e5782417dfa6ac2fdeaaafd7a990cd547913319e16fbfb4f68860f9f37eb",
+    "changes": [
+      [
+        35,
+        [
+          "    (∏ x ∈ s, a x) ≤ ∏ x ∈ s, Real.exp (b x) := Finset.prod_le_prod ha hab\n"
+        ],
+        [
+          "    (∏ x ∈ s, a x) ≤ ∏ x ∈ s, Real.exp (b x) := Finset.prod_le_prod₀ ha hab\n"
+        ]
+      ]
+    ]
+  },
+  "PrimeNumberTheoremAnd/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Gamma/GammaStirlingAux.lean": {
+    "before": "350712e09e7bb0acd77c017564038ad18c22cf469d3e44c129e3bcb34d2a57d8",
+    "after": "a2caea631d99c3983b93a700c05ef628e43206ff85df93636ec2b36916002679",
+    "changes": [
+      [
+        64,
+        [
+          "        apply Finset.prod_le_prod (fun k _ => norm_nonneg _)\n"
+        ],
+        [
+          "        apply Finset.prod_le_prod₀ (fun k _ => norm_nonneg _)\n"
+        ]
+      ]
+    ]
+  },
+  "PrimeNumberTheoremAnd/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Pow/Deriv.lean": {
+    "before": "878182ecda4e4500369b17b6ec08921099ca8c74adfc34f67b7c7861ff4c337e",
+    "after": "b7bf521fe99a469b0949d4656ff1b040a8728d1abcc8fd9aa9e10ad5fa72d611",
+    "changes": [
+      [
+        18,
+        [
+          "    (fun _ hu => (ofReal_mem_slitPlane).2 (lt_of_lt_of_le ha hu.1))).mono Set.Subset.rfl\n"
+        ],
+        [
+          "    (fun u (hu : u ∈ Set.Icc a b) => (ofReal_mem_slitPlane).2 (lt_of_lt_of_le ha hu.1)))\n"
+        ]
+      ],
+      [
+        24,
+        [
+          "  · simpa [sub_eq_add_neg] using deriv_ofReal_cpow_const hx.ne' (neg_ne_zero.mpr hs)\n"
+        ],
+        [
+          "  · simpa [sub_eq_add_neg] using (hasDerivAt_ofReal_cpow_const hx.ne' (neg_ne_zero.mpr hs)).deriv\n"
+        ]
+      ]
+    ]
+  },
+  "PrimeNumberTheoremAnd/PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZeta.lean": {
+    "before": "87113f1b2da73648b1825536656c702bf3b27153b2731e948d930399a8501a0e",
+    "after": "faafe63bcb94eb7105648b7dc3741c465432398ac09cbd728de8fff29a2bd0c4",
+    "changes": [
+      [
+        6,
+        [],
+        [
+          "public import Mathlib.Topology.Algebra.InfiniteSum.Field\n"
+        ]
+      ]
+    ]
+  },
+  "PrimeNumberTheoremAnd/PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaPartialSum.lean": {
+    "before": "49bc7327bbb3b698ed2c37a54136334786ccab3e2d080fb4a241442514033a72",
+    "after": "76f49760e8eb55d3dd7b86bcdc519aeed89e314ec4e5c1415e7a6eb5d000834c",
+    "changes": [
+      [
+        15,
+        [],
+        [
+          "public import Mathlib.Analysis.PSeriesComplex\n"
+        ]
+      ]
+    ]
+  },
+  "PrimeNumberTheoremAnd/PrimeNumberTheoremAnd/MellinCalculus.lean": {
+    "before": "a7cb0abc40ff05b80d0eefbab58c5652bedfbcf0a509551f86b80d71558fc52f",
+    "after": "ba5b26e809c74b763adc63de80f4bfa5de0f37ca523e1f1a0610e7405f66a25b",
+    "changes": [
+      [
+        3,
+        [
+          "public import Batteries.Tactic.Lemma\n"
+        ],
+        [
+          "public import Mathlib.Tactic.Lemma\n"
+        ]
+      ],
+      [
+        15,
+        [
+          "set_option lang.lemmaCmd true\n"
+        ],
+        []
+      ],
+      [
+        1293,
+        [
+          "    · apply Integrable.piecewise Smeas ?_ integrableOn_zero\n"
+        ],
+        [
+          "    · apply Integrable.piecewise Smeas.nullMeasurableSet ?_ integrableOn_zero\n"
+        ]
+      ],
+      [
+        1296,
+        [
+          "      · apply MeasureTheory.Measure.restrict_mono' SsubT.eventuallyLE le_rfl\n"
+        ],
+        [
+          "      · apply MeasureTheory.Measure.restrict_mono SsubT le_rfl\n"
+        ]
+      ]
+    ]
+  },
+  "PrimeNumberTheoremAnd/PrimeNumberTheoremAnd/SmoothExistence.lean": {
+    "before": "f4bd7d82a57f6a3c5eddf614b0c8772874299896651328ac7181cbfb2d2928fb",
+    "after": "2492dc7ec15b99101eaee29ed2539475d5182ba726e113b79a5ef528c728a208",
+    "changes": [
+      [
+        3,
+        [
+          "public import Batteries.Tactic.Lemma\n"
+        ],
+        [
+          "public import Mathlib.Tactic.Lemma\n"
+        ]
+      ],
+      [
+        10,
+        [
+          "set_option lang.lemmaCmd true\n"
+        ],
+        []
+      ]
+    ]
+  },
+  "PrimeNumberTheoremAnd/PrimeNumberTheoremAnd/ZetaBounds.lean": {
+    "before": "5a750c6237b68e2d5770be8b229e2bf9675bd49245f3aa8571a516e61b992d9f",
+    "after": "8efb01d848738fc695ba74550ce8d241ac332ade107552f15431cb40ab0eb68b",
+    "changes": [
+      [
+        3,
+        [
+          "public import Batteries.Tactic.Lemma\n"
+        ],
+        [
+          "public import Mathlib.Tactic.Lemma\n",
+          "public import Mathlib.Analysis.PSeriesComplex\n"
+        ]
+      ],
+      [
+        16,
+        [
+          "set_option lang.lemmaCmd true\n"
+        ],
+        []
+      ],
+      [
+        1098,
+        [
+          "  refine IsOpen.inter isOpen_ne ?_\n"
+        ],
+        [
+          "  refine IsOpen.inter (isOpen_ne (x:=(1:ℂ))) (show IsOpen {z : ℂ | 0 < z.re} from ?_)\n"
+        ]
+      ]
+    ]
+  },
+  "PrimeNumberTheoremAnd/PrimeNumberTheoremAnd/MediumPNT.lean": {
+    "before": "8869e6205627814e18827d6f9b7ab55465703448a02b7e65bd1eb757ff2f3aa5",
+    "after": "825e325322bdbcc220c4f6f674aae6a370e3799d66e8a2256fb21678ab9eb9d3",
+    "changes": [
+      [
+        16,
+        [
+          "set_option lang.lemmaCmd true\n"
+        ],
+        []
+      ],
+      [
+        1598,
+        [
+          "    eventually_mem_of_tendsto_nhdsWithin fun ⦃U⦄ hU ↦ hU\n"
+        ],
+        [
+          "    self_mem_nhdsWithin\n"
+        ]
+      ]
+    ]
+  },
+  "PrimeNumberTheoremAnd/PrimeNumberTheoremAnd/StrongPNT.lean": {
+    "before": "548df12162b9e9926a4ae443878ae9f3dfc20b69b99871af3769ba22e697d53c",
+    "after": "46aafa0fc89537cbb866db178d65898814f2c4ed81f3720e2214f1e986bd454a",
+    "changes": [
+      [
+        193,
+        [
+          "      4 * M * (R + r) ^ 2 / (R - r) ^ 3 := by field_simp; ring\n"
+        ],
+        [
+          "      4 * M * (R + r) ^ 2 / (R - r) ^ 3 := by\n",
+          "        have h₁ : R - (R + r) / 2 ≠ 0 := by linarith\n",
+          "        have h₂ : (R + r) / 2 - r ≠ 0 := by linarith\n",
+          "        rw [div_eq_div_iff (mul_ne_zero h₁ (pow_ne_zero _ h₂))\n",
+          "          (pow_ne_zero _ (sub_ne_zero.mpr hyp_r.ne'))]\n",
+          "        ring\n"
+        ]
+      ],
+      [
+        600,
+        [
+          "  apply Finset.prod_le_prod\n"
+        ],
+        [
+          "  apply Finset.prod_le_prod₀\n"
+        ]
+      ],
+      [
+        802,
+        [
+          "      apply Finset.prod_le_prod\n"
+        ],
+        [
+          "      apply Finset.prod_le_prod₀\n"
+        ]
+      ],
+      [
+        1033,
+        [
+          "    rw [← logDeriv_prod blaschke_prod_ne hDiff_blaschke,\n",
+          "      ← logDeriv_prod ?_ hDiff_sub,\n",
+          "      ← logDeriv_mul _ fz_ne (Finset.prod_ne_zero_iff.mpr blaschke_prod_ne) ((hfAnalytic z (Metric.closedBall_subset_closedBall r'_lt_one.le hz.1)).differentiableAt) (DifferentiableAt.fun_finsetProd hDiff_blaschke),\n",
+          "      ← logDeriv_div _ ?_ ?_ ?_ (DifferentiableAt.fun_finsetProd hDiff_sub)]\n"
+        ],
+        [
+          "    rw [← logDeriv_fun_prod blaschke_prod_ne hDiff_blaschke,\n",
+          "      ← logDeriv_fun_prod ?_ hDiff_sub,\n",
+          "      ← logDeriv_fun_mul _ fz_ne (Finset.prod_ne_zero_iff.mpr blaschke_prod_ne) ((hfAnalytic z (Metric.closedBall_subset_closedBall r'_lt_one.le hz.1)).differentiableAt) (DifferentiableAt.fun_finsetProd hDiff_blaschke),\n",
+          "      ← logDeriv_fun_div _ ?_ ?_ ?_ (DifferentiableAt.fun_finsetProd hDiff_sub)]\n"
+        ]
+      ]
+    ]
+  },
+  "Robin1984/Robin1984/NicolasLandau/XiLogDerivative.lean": {
+    "before": "115b28e8f78307ce2529c92630c2bcf6a08385cd4bfda71e5f0e551adf00351c",
+    "after": "3fefa0678dd2e69b6a45c5187053e2215f0e6e64f8e4dba1afab2f65321a1b88",
+    "changes": [
+      [
+        85,
+        [
+          "      (isOpen_lt continuous_const Complex.continuous_re).mem_nhds hs]\n"
+        ],
+        [
+          "      (isOpen_lt (show Continuous (fun _ : Complex => (1 : Real)) from continuous_const) Complex.continuous_re).mem_nhds hs]\n"
+        ]
+      ]
+    ]
+  }
+}
