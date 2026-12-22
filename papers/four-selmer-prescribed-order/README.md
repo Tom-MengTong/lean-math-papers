@@ -18,6 +18,23 @@ The sparse-family results retain the local hypotheses of the paper, including (L
 
 Section 10 assumes an explicit specialization of Alexander Smith, *The distribution of ℓ∞-Selmer groups in degree ℓ twist families II*, [Theorem 2.14](https://arxiv.org/abs/2207.05143v2). Identifying the arithmetic data with Smith's framework is a paper argument. Lean derives the parity weights by signed reflection. The sparse-family law does not use the distribution hypothesis.
 
+## Upstream developments
+
+We thank the developers of the following projects. All eight pinned checkouts carry the Apache License 2.0. Links in the first column identify the exact revisions. Credits follow the projects' citation metadata, copyright notices or project names.
+
+| Source | Credit and use |
+| --- | --- |
+| [DINGCHUAN-ZHENG/QuadraticLargeSieve `cc16b92e`](https://github.com/DINGCHUAN-ZHENG/QuadraticLargeSieve/tree/cc16b92e3897755302bae13d814eb98c7351fdcf) | DINGCHUAN-ZHENG, Heath-Brown’s quadratic large sieve |
+| [charliedorsey/weil-bounds-toolkit `7adcd236`](https://github.com/charliedorsey/weil-bounds-toolkit/tree/7adcd23667b063ae54cc0e8707c89ce259e8fd31) | Charlie Dorsey, *Weil Bounds Toolkit* v0.1.0, prime Kloosterman bound |
+| [kimihiro64/bombieri-vinogradov `7a174830`](https://github.com/kimihiro64/bombieri-vinogradov/tree/7a1748306e026825ed6a5555516cc2f28989b2ac) | Jonas Whidden, *Bombieri-Vinogradov in Lean*, weighted distribution estimate |
+| [kimihiro64/PrimeNumberTheoremAnd `0f15a38c`](https://github.com/kimihiro64/PrimeNumberTheoremAnd/tree/0f15a38c619298b5cd786d39a84dd4bb8997324c) | Fork of [Prime Number Theorem and More](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd), organized by Alex Kontorovich and Terence Tao. Analytic dependencies of the distribution estimate |
+| [kimihiro64/Robin1984 `bfa72aec`](https://github.com/kimihiro64/Robin1984/tree/bfa72aec0c25c8ee29cefe4449d778ff30412bee) | Jonas Whidden, *Robin1984*, auxiliary dependencies of the analytic development |
+| [hanwenzhu/LeanArchitect `d9013cc0`](https://github.com/hanwenzhu/LeanArchitect/tree/d9013cc08bd2b5483e837368dfa4cc7ead92a5c2) | LeanArchitect contributors, blueprint infrastructure imported by the analytic sources |
+| [TauCetiProject/TauCeti `d91980bd`](https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0) | The Tau Ceti contributors, descent, Selmer groups and Tate–Shafarevich groups |
+| [leanprover-community/mathlib4 `fc4f59e5`](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) | The mathlib Community, [The Lean Mathematical Library](https://doi.org/10.1145/3372885.3373824), CPP 2020 |
+
+The [finite matrix port](kernel-law/SOURCES.md) credits a separate Tau Ceti revision. [fetch.sh](fetch.sh) also retrieves a [legacy mathlib tactic](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Tactic/LinearCombinationPrime.lean). The [preparation scripts](verification/prepare.py) reorganize imports and adapt upstream proofs to Lean 4.36.0. In particular, [bridge.py](bridge.py) turns the weighted estimate used in an intermediate conversion into an explicit argument of `fromWeighted`. The [rejected-pair bound](direct/FinalClique.lean) supplies the upstream weighted theorem directly. We take responsibility for our adaptations.
+
 ## Reproduction
 
 Use a full Git checkout of this repository at the cited commit on Linux with elan, Git, curl, Bash, GNU coreutils and Python 3.11 or newer. Keep the adjacent [simultaneous twists project](../universal-cassels-relations/README.md). From this directory run
