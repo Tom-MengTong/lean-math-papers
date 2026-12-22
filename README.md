@@ -2,6 +2,12 @@
 
 This repository collects the Lean 4 companions to papers by Meng Tong and collaborators. Each paper has its own directory with a pinned Lean toolchain and build instructions. Its guide matches the statements in the paper to the declarations that check them.
 
+## License
+
+Unless a file or directory specifies otherwise, the original Lean proofs, build scripts and other code in this repository are licensed under the [Apache License, Version 2.0](LICENSE) (SPDX `Apache-2.0`).
+
+Third-party material retains its own license, copyright notices and attribution requirements. See the individual project guides for upstream sources and adaptations. The code license does not cover the accompanying papers, their TeX sources, excerpts, figures or tables. Those materials are subject to their own publication terms.
+
 ## Papers
 
 ### Four-Selmer groups of prescribed order in sparse families of quadratic twists

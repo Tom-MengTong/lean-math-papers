@@ -18,6 +18,10 @@ The sparse-family results retain the local hypotheses of the paper, including (L
 
 Section 10 assumes an explicit specialization of Alexander Smith, *The distribution of ℓ∞-Selmer groups in degree ℓ twist families II*, [Theorem 2.14](https://arxiv.org/abs/2207.05143v2). Identifying the arithmetic data with Smith's framework is a paper argument. Lean derives the parity weights by signed reflection. The sparse-family law does not use the distribution hypothesis.
 
+## License
+
+The original code in this companion is licensed under the [Apache License, Version 2.0](../../LICENSE). The [finite matrix port](kernel-law/SOURCES.md) retains its [upstream license](kernel-law/LICENSE) and notices. The code license does not cover the paper.
+
 ## Upstream developments
 
 We thank the developers of the following projects. All eight pinned checkouts carry the Apache License 2.0. Links in the first column identify the exact revisions. Credits follow the projects' citation metadata, copyright notices or project names.
