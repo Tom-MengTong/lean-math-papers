@@ -10,6 +10,12 @@ Third-party material retains its own license, copyright notices and attribution 
 
 ## Papers
 
+### Local sign changes of quadratic twists of cusp forms and character sums
+
+[Proof guide](papers/quadratic-twists-local-signs/README.md) · [Transfer and character sums](papers/quadratic-twists-local-signs/LocalSigns/Main.lean) · [Cusp forms](papers/quadratic-twists-local-signs/LocalSigns/LocalHecke.lean) · [Verification](papers/quadratic-twists-local-signs/verification/verify.sh)
+
+Lean checks the transfer criterion and the character-sum and Fekete applications. The cusp-form results use five explicit newform inputs, including two prime-sum relations supplied on paper.
+
 ### Four-Selmer groups of prescribed order in sparse families of quadratic twists
 
 [Proof guide](papers/four-selmer-prescribed-order/README.md) · [Main result](papers/four-selmer-prescribed-order/gaussian/NZExplicit.lean) · [Axiom queries](papers/four-selmer-prescribed-order/verification/AllResults.lean)

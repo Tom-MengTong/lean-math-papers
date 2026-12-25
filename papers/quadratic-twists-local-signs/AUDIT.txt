@@ -1,0 +1,684 @@
+@ae_iInf_survive_eq_bot : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] {Ω : Type u_2} {m0 : MeasurableSpace Ω} [inst_3 : MeasurableSpace V] [BorelSpace V]
+  {μ : MeasureTheory.Measure Ω} (𝓕 : ℕ → MeasurableSpace Ω),
+  Monotone 𝓕 →
+    ∀ (f : ℕ → ℕ → Ω → V →L[ℝ] ℝ) (c : ℕ → ℕ → ℝ),
+      (∀ (h k : ℕ), 0 ≤ c h k) →
+        (∀ (h k : ℕ) (v : V), Measurable fun ω => (f h k ω) v) →
+          (∀ (h : ℕ) (P : Ω → V),
+              Measurable P → (∀ (ω : Ω), P ω ≠ 0) → ∀ᵐ (ω : Ω) ∂μ, P ω ∉ survive (fun k => f h k ω) (c h)) →
+            ∀ᵐ (ω : Ω) ∂μ, ⨅ h ∈ Finset.range (Module.finrank ℝ V), survive (fun k => f h k ω) (c h) = ⊥
+@exists_measurable_selection : ∀ {V : Type u_1} {ι : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] {Ω : Type u_3} [m : MeasurableSpace Ω] [inst_3 : MeasurableSpace V] [BorelSpace V]
+  [Countable ι] [Nontrivial V] (g : ι → Ω → V →L[ℝ] ℝ) (c : ι → ℝ),
+  (∀ (k : ι), 0 ≤ c k) →
+    (∀ (k : ι) (v : V), Measurable fun ω => (g k ω) v) →
+      ∃ P,
+        Measurable P ∧
+          (∀ (ω : Ω), P ω ≠ 0) ∧ ∀ (ω : Ω), survive (fun k => g k ω) c ≠ ⊥ → P ω ∈ survive (fun k => g k ω) c
+@exists_measurable_selection_of_hits : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] {Ω : Type u_2} [m : MeasurableSpace Ω] [inst_3 : MeasurableSpace V] [BorelSpace V]
+  {K : Ω → Set V},
+  (∀ (ω : Ω), IsClosed (K ω)) → HitsMeasurably K → ∃ P, Measurable P ∧ ∀ (ω : Ω), (K ω).Nonempty → P ω ∈ K ω
+'LocalSigns.ae_iInf_survive_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.exists_measurable_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@natCast_le_signChanges_iff : ∀ {h : ℝ → ℝ} {I : Set ℝ} {r : ℕ}, ↑r ≤ signChanges h I ↔ r = 0 ∨ HasAlternation h I r
+@add_le_signChanges_union : ∀ {h : ℝ → ℝ} {I J : Set ℝ},
+  (∀ x ∈ I, ∀ y ∈ J, x < y) → signChanges h I + signChanges h J ≤ signChanges h (I ∪ J)
+@signChanges_comp_of_strictMonoOn : ∀ {h : ℝ → ℝ} {I : Set ℝ} {φ : ℝ → ℝ} {I' : Set ℝ},
+  StrictMonoOn φ I' → Set.MapsTo φ I' I → Set.SurjOn φ I' I → signChanges (h ∘ φ) I' = signChanges h I
+@signChanges_comp_of_strictAntiOn : ∀ {h : ℝ → ℝ} {I : Set ℝ} {φ : ℝ → ℝ} {I' : Set ℝ},
+  StrictAntiOn φ I' → Set.MapsTo φ I' I → Set.SurjOn φ I' I → signChanges (h ∘ φ) I' = signChanges h I
+@signChanges_mul_pos : ∀ {h : ℝ → ℝ} {I : Set ℝ} {w : ℝ → ℝ},
+  (∀ x ∈ I, 0 < w x) → signChanges (fun x => w x * h x) I = signChanges h I
+@signChanges_const_mul : ∀ {h : ℝ → ℝ} {I : Set ℝ} {c : ℝ}, c ≠ 0 → signChanges (fun x => c * h x) I = signChanges h I
+@signChanges_neg : ∀ {h : ℝ → ℝ} {I : Set ℝ}, signChanges (fun x => -h x) I = signChanges h I
+@signChanges_le_signChanges_natCast : ∀ {I J : Set ℝ} {S : ℝ → ℝ},
+  (∀ y ∈ I, S y = S ↑⌊y⌋₊) → (∀ y ∈ I, ↑⌊y⌋₊ ∈ J) → signChanges S I ≤ signChanges S (J ∩ Set.range Nat.cast)
+@natCast_le_signChanges_of_integrals : ∀ {h : ℝ → ℝ} {I : Set ℝ} {B : ℕ} (K : Fin (B + 1) → Set ℝ),
+  (∀ (i : Fin (B + 1)), K i ⊆ I) →
+    (∀ (i j : Fin (B + 1)), i < j → ∀ x ∈ K i, ∀ y ∈ K j, x < y) →
+      ∀ (φ : Fin (B + 1) → ℝ → ℝ),
+        (∀ (i : Fin (B + 1)) (x : ℝ), 0 ≤ φ i x) →
+          (∀ (i : Fin (B + 1)) (x : ℝ), φ i x ≠ 0 → x ∈ K i) →
+            (∀ (i : Fin (B + 1)), 0 < (-1) ^ ↑i * ∫ (x : ℝ), h x * φ i x) → ↑B ≤ signChanges h I
+@ENat.iInf_le_natCast_iff : ∀ {ι : Sort u_1} {g : ι → ℕ∞} {B : ℕ}, ⨅ i, g i ≤ ↑B ↔ ∃ i, g i ≤ ↑B
+'LocalSigns.natCast_le_signChanges_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.add_le_signChanges_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.signChanges_comp_of_strictMonoOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.signChanges_comp_of_strictAntiOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.signChanges_mul_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.signChanges_const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.signChanges_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.signChanges_le_signChanges_natCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.natCast_le_signChanges_of_integrals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ENat.iInf_le_natCast_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpSmooth.kernelHyp : KernelData.Hyp SharpSmooth.A1 SharpSmooth.W1
+'LocalSigns.SharpSmooth.kernelHyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpSmooth.hyp : SharpSmooth.A1.Hyp ∧ KernelData.Hyp SharpSmooth.A1 SharpSmooth.W1
+'LocalSigns.kronecker_primeDisc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.lemma_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.lemma_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.proposition_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.mellinContAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.adaptedBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.newformKernelsHyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.SharpSmooth.primeSum_holEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.SharpSmooth.arithHyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.SharpSmooth.hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+stage2 : TestLaplaceDecay ∧
+  TestLaplaceEntire ∧
+    LapPairIntegrable ∧
+      LapPairContourIndep ∧
+        LapPairSupport ∧
+          LapPairCausal ∧
+            PolyGrowthOfL2 ∧
+              LapPairFunction ∧ TestClosure ∧ LapPairAlgebra ∧ LapPairReal ∧ LapPairLinear ∧ MellinFactor ∧ TailBound
+'LocalSigns.stage2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.LaplaceFunction.not_lapPairRealAllLines' depends on axioms: [propext, Classical.choice, Quot.sound]
+round3a : WhiteNoiseExists ∧
+  WhiteNoiseGaussianProcess ∧
+    WhiteNoiseIndep ∧
+      AnalyticVersion ∧ CharSumCLT ∧ NoiseCovFormula ∧ NoiseKernelBound ∧ ArithCovariance ∧ DerivSecondMoment
+'LocalSigns.round3a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.analyticVersion_of_isWhiteNoise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.CharSumCLT.tendsto_momDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+round3b : (NoiseGLaw ∧ NoiseKernelDominated ∧ NoiseGVersion ∧ MomentToAdmissible ∧ Lemma52Core ∧ Lemma52) ∧
+  LogRatio ∧
+    (SlutskyVarying ∧
+        ApproxDist ∧ CramerWoldVarying ∧ TendstoInDistLawCongr ∧ AuxProbBridge ∧ RiemannSumConv ∧ LapPairFunctionC) ∧
+      MellinContEq ∧ BilateralTransform ∧ TruncationError ∧ PrimePowerTerms
+'LocalSigns.round3b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.logRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+round3c : NodeCLT ∧ LimitObjectExists ∧ Proposition_5_1 ∧ Proposition_5_3
+'LocalSigns.round3c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.proposition_5_1_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.proposition_5_3_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+round4a : (NoiseSigmaIndep ∧ NoiseGVersionOn ∧ VersionUnique ∧ VersionAdditive ∧ RealIndexConj ∧ TailZeroOne) ∧
+  (StochFubiniDet ∧ Freezing ∧ GaussSmallBall) ∧
+    (PrimitiveRep ∧ ValueFromL2Rep ∧ L2RepPoly ∧ MollifierPairing ∧ PairingIntegralSwap ∧ PositiveBounded) ∧
+      QKernelDominated ∧ SplitPairing ∧ TruncationNoContribution ∧ TruncatedAdmissible ∧ QDecay
+'LocalSigns.round4a' depends on axioms: [propext, Classical.choice, Quot.sound]
+round4b : Lemma_6_2 ∧ MollifiedL2Rep ∧ Lemma_6_3 ∧ NewCoordOsc ∧ Proposition_6_1
+'LocalSigns.round4b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSigns.proposition_6_1_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+feketeIdentity : FeketeIdentity
+'LocalSigns.feketeIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+charPeriodic : CharPeriodic
+'LocalSigns.charPeriodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+oddRootsFromChanges : OddRootsFromChanges
+'LocalSigns.oddRootsFromChanges' depends on axioms: [propext, Classical.choice, Quot.sound]
+sharpSmoothCoords : SharpSmoothCoords
+'LocalSigns.sharpSmoothCoords' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem_1_2 : Theorem_2_1 → Theorem_1_2
+'LocalSigns.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+stage5_proved : (SampleTransfer ∧ BlocksFromWindows) ∧
+  (SignsToChanges ∧ OpenSignEvent ∧ ThresholdOrder) ∧
+    (FeketeIdentity ∧ CharPeriodic ∧ OddRootsFromChanges) ∧ SharpSmoothCoords ∧ LamPolyBound
+'LocalSigns.stage5_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem_2_1_of_aux : AuxSignChanges → Theorem_2_1
+'LocalSigns.theorem_2_1_of_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem_1_2_of_aux : AuxSignChanges → Theorem_1_2
+'LocalSigns.theorem_1_2_of_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+corollary_1_3_ii_iii_of_aux : AuxSignChanges →
+  Corollary_1_3_charSums ∧ Corollary_1_3_fekete ∧ Corollary_1_3_sharpIntegers
+'LocalSigns.corollary_1_3_ii_iii_of_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+auxSignChanges_holds : AuxSignChanges
+'LocalSigns.auxSignChanges_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem_2_1_holds : Theorem_2_1
+'LocalSigns.theorem_2_1_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem_1_2_holds : Theorem_1_2
+'LocalSigns.theorem_1_2_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+corollary_1_3_charSums_holds : Corollary_1_3_charSums
+'LocalSigns.corollary_1_3_charSums_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+corollary_1_3_fekete_holds : Corollary_1_3_fekete
+'LocalSigns.corollary_1_3_fekete_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+corollary_1_3_sharpIntegers_holds : Corollary_1_3_sharpIntegers
+'LocalSigns.corollary_1_3_sharpIntegers_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem_1_1_of_newformInputs : NewformInputsAll → Theorem_1_1
+'LocalSigns.theorem_1_1_of_newformInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+corollary_1_3_of_newformInputs : NewformInputsAll → Corollary_1_3
+'LocalSigns.corollary_1_3_of_newformInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+def LocalSigns.NewformInputs : ℕ → ℤ → Prop :=
+fun N k =>
+  ∃ m A r h,
+    A.Hyp ∧
+      (∀ (j : Fin m), A.κ j ≤ 1) ∧
+        (∀ (j : Fin m), 0 < r j) ∧
+          (∀ (j : Fin m) (l : Fin (r j)), 0 < h j l) ∧
+            (∀ (j : Fin m), Function.Injective (h j)) ∧
+              ∀ f ∈ realCuspForms N k,
+                ∃ c,
+                  (∀ (j : Fin m), A.isReal j → ∀ (l : Fin (r j)), (c j l).im = 0) ∧
+                    ∀ (n : ℕ),
+                      1 ≤ n →
+                        (LocalSigns.fourierCoeff f n).re =
+                          ∑ j,
+                            ∑ l,
+                              if h j l ∣ n then (c j l * A.lam j (n / h j l)).re * ↑(n / h j l) ^ ((↑k - 1) / 2) else 0
+newformLitToInputs : NewformLitToInputs
+'LocalSigns.newformLitToInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+heckeToLit : HeckeToLit
+'LocalSigns.heckeToLit' depends on axioms: [propext, Classical.choice, Quot.sound]
+dirichletPrimeSum_holds : DirichletPrimeSum
+'LocalSigns.dirichletPrimeSum_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem_1_1_of_newformInputsHecke : NewformInputsHeckeAll → Theorem_1_1
+'LocalSigns.theorem_1_1_of_newformInputsHecke' depends on axioms: [propext, Classical.choice, Quot.sound]
+corollary_1_3_of_newformInputsHecke : NewformInputsHeckeAll → Corollary_1_3
+'LocalSigns.corollary_1_3_of_newformInputsHecke' depends on axioms: [propext, Classical.choice, Quot.sound]
+def LocalSigns.NewformInputsHecke : ℕ → ℤ → Prop :=
+fun N k =>
+  ∃ m A r h ω,
+    A.HypLit ∧
+      (∀ (j : Fin m) (p : ℕ), Nat.Prime p → ¬p ∣ N → A.lam j p ^ 2 - A.lam j (p ^ 2) = (ω j) ↑p) ∧
+        (∀ (j : Fin m), 0 < r j) ∧
+          (∀ (j : Fin m) (l : Fin (r j)), 0 < h j l) ∧
+            (∀ (j : Fin m), Function.Injective (h j)) ∧
+              ∀ (f : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (CongruenceSubgroup.Gamma1 N)) k),
+                ∃ c c',
+                  ∀ (n : ℕ),
+                    1 ≤ n →
+                      LocalSigns.fourierCoeff f n =
+                        ∑ j,
+                          ∑ l,
+                            if h j l ∣ n then
+                              (c j l * A.lam j (n / h j l) + c' j l * (starRingEnd ℂ) (A.lam j (n / h j l))) *
+                                ↑(↑(n / h j l) ^ ((↑k - 1) / 2))
+                            else 0
+structure LocalSigns.ArithData.HypLit {m : ℕ} (A : ArithData m) : Prop
+number of parameters: 2
+fields:
+  LocalSigns.ArithData.HypLit.one : ∀ (j : Fin m), A.lam j 1 = 1
+  LocalSigns.ArithData.HypLit.mult : ∀ (j : Fin m) (a n : ℕ), a.Coprime n → A.lam j (a * n) = A.lam j a * A.lam j n
+  LocalSigns.ArithData.HypLit.real : ∀ (j : Fin m), A.isReal j → ∀ (n : ℕ), (A.lam j n).im = 0
+  LocalSigns.ArithData.HypLit.bound : ∀ (j : Fin m) (p ℓ : ℕ), Nat.Prime p → 1 ≤ ℓ → ‖A.b j p ℓ‖ ≤ ↑A.H
+  LocalSigns.ArithData.HypLit.log_factor : ∀ (j : Fin m) (p ℓ : ℕ),
+      Nat.Prime p → 1 ≤ ℓ → ↑ℓ * A.lam j (p ^ ℓ) = ∑ s ∈ Finset.Icc 1 ℓ, A.b j p s * A.lam j (p ^ (ℓ - s))
+  LocalSigns.ArithData.HypLit.orth₁ : ∀ (i j : Fin m),
+      HolEquivAtZero (fun w => ∑' (p : Nat.Primes), A.b i (↑p) 1 * (starRingEnd ℂ) (A.b j (↑p) 1) / ↑↑p ^ (1 + w))
+        fun w => if i = j then Complex.log (1 / w) else 0
+  LocalSigns.ArithData.HypLit.orth₂ : ∀ (i j : Fin m),
+      HolEquivAtZero (fun w => ∑' (p : Nat.Primes), A.b i (↑p) 1 * A.b j (↑p) 1 / ↑↑p ^ (1 + w)) fun w =>
+        if i = j ∧ A.isReal j then Complex.log (1 / w) else 0
+constructor:
+  LocalSigns.ArithData.HypLit.mk {m : ℕ} {A : ArithData m} (one : ∀ (j : Fin m), A.lam j 1 = 1)
+    (mult : ∀ (j : Fin m) (a n : ℕ), a.Coprime n → A.lam j (a * n) = A.lam j a * A.lam j n)
+    (real : ∀ (j : Fin m), A.isReal j → ∀ (n : ℕ), (A.lam j n).im = 0)
+    (bound : ∀ (j : Fin m) (p ℓ : ℕ), Nat.Prime p → 1 ≤ ℓ → ‖A.b j p ℓ‖ ≤ ↑A.H)
+    (log_factor :
+      ∀ (j : Fin m) (p ℓ : ℕ),
+        Nat.Prime p → 1 ≤ ℓ → ↑ℓ * A.lam j (p ^ ℓ) = ∑ s ∈ Finset.Icc 1 ℓ, A.b j p s * A.lam j (p ^ (ℓ - s)))
+    (orth₁ :
+      ∀ (i j : Fin m),
+        HolEquivAtZero (fun w => ∑' (p : Nat.Primes), A.b i (↑p) 1 * (starRingEnd ℂ) (A.b j (↑p) 1) / ↑↑p ^ (1 + w))
+          fun w => if i = j then Complex.log (1 / w) else 0)
+    (orth₂ :
+      ∀ (i j : Fin m),
+        HolEquivAtZero (fun w => ∑' (p : Nat.Primes), A.b i (↑p) 1 * A.b j (↑p) 1 / ↑↑p ^ (1 + w)) fun w =>
+          if i = j ∧ A.isReal j then Complex.log (1 / w) else 0) :
+    A.HypLit
+def LocalSigns.DirichletPrimeSum : Prop :=
+∀ (N : ℕ),
+  0 < N →
+    ∀ (χ : DirichletCharacter ℂ N),
+      HolEquivAtZero (fun w => ∑' (p : Nat.Primes), χ ↑↑p / ↑↑p ^ (1 + w)) fun w =>
+        if χ = 1 then Complex.log (1 / w) else 0
+localToHecke : LocalToHecke
+'LocalSigns.localToHecke' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem_1_1_of_newformLocal : NewformInputsLocalAll → Theorem_1_1
+'LocalSigns.theorem_1_1_of_newformLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+corollary_1_3_of_newformLocal : NewformInputsLocalAll → Corollary_1_3
+'LocalSigns.corollary_1_3_of_newformLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+def LocalSigns.NewformInputsLocal : ℕ → ℤ → Prop :=
+fun N k =>
+  ∃ m lam isReal r h ω,
+    (∀ (j : Fin m) (a n : ℕ), a.Coprime n → lam j (a * n) = lam j a * lam j n) ∧
+      (∀ (j : Fin m), isReal j → ∀ (n : ℕ), (lam j n).im = 0) ∧
+        (∀ (j : Fin m) (p : ℕ),
+            Nat.Prime p →
+              ∃ α β, ‖α‖ ≤ 1 ∧ ‖β‖ ≤ 1 ∧ (¬p ∣ N → α * β = (ω j) ↑p) ∧ ∀ (ℓ : ℕ), lam j (p ^ ℓ) = localCoeff α β ℓ) ∧
+          (∀ (i j : Fin m),
+              HolEquivAtZero (fun w => ∑' (p : Nat.Primes), lam i ↑p * (starRingEnd ℂ) (lam j ↑p) / ↑↑p ^ (1 + w))
+                fun w => if i = j then Complex.log (1 / w) else 0) ∧
+            (∀ (i j : Fin m),
+                HolEquivAtZero (fun w => ∑' (p : Nat.Primes), lam i ↑p * lam j ↑p / ↑↑p ^ (1 + w)) fun w =>
+                  if i = j ∧ isReal j then Complex.log (1 / w) else 0) ∧
+              (∀ (j : Fin m), 0 < r j) ∧
+                (∀ (j : Fin m) (l : Fin (r j)), 0 < h j l) ∧
+                  (∀ (j : Fin m), Function.Injective (h j)) ∧
+                    ∀ (f : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (CongruenceSubgroup.Gamma1 N)) k),
+                      ∃ c c',
+                        ∀ (n : ℕ),
+                          1 ≤ n →
+                            LocalSigns.fourierCoeff f n =
+                              ∑ j,
+                                ∑ l,
+                                  if h j l ∣ n then
+                                    (c j l * lam j (n / h j l) + c' j l * (starRingEnd ℂ) (lam j (n / h j l))) *
+                                      ↑(↑(n / h j l) ^ ((↑k - 1) / 2))
+                                  else 0
+def LocalSigns.localCoeff : ℂ → ℂ → ℕ → ℂ :=
+fun α β ℓ => ∑ i ∈ Finset.range (ℓ + 1), α ^ i * β ^ (ℓ - i)
+def LocalSigns.Theorem_1_1 : Prop :=
+∀ (k : ℤ),
+  Even k →
+    2 ≤ k →
+      ∀ (N : ℕ),
+        0 < N →
+          (∃ f ∈ realCuspForms N k, f ≠ 0) →
+            ∀ (M a : ℕ) (hM : 0 < M) (ha : a.Coprime M) (T : ℝ → ℝ),
+              Admissible T →
+                ∀ (c d : ℝ),
+                  0 < c →
+                    c < d →
+                      TendstoInProbTop (Sample.prime M a hM ha).points fun X P =>
+                        ⨅ f,
+                          ⨅ (_ : f ∈ realCuspForms N k ∧ f ≠ 0),
+                            signChanges
+                              (twistOnAxis (fun n => (LocalSigns.fourierCoeff f n).re)
+                                ((Sample.prime M a hM ha).char P))
+                              (windowI c d (T X))
+def LocalSigns.Theorem_1_2 : Prop :=
+∀ (s : Sample) (T : ℝ → ℝ),
+  Admissible T →
+    ∀ (c d : ℝ),
+      0 < c →
+        c < d →
+          (TendstoInProbTop s.points fun X D =>
+              ⨅ uv,
+                ⨅ (_ : uv ≠ 0),
+                  signChanges (fun y => uv.1 * sharpSum (s.char D) y + uv.2 * smoothSum (s.char D) y)
+                    (windowJ c d (T X))) ∧
+            TendstoInProbTop s.points fun X D =>
+              signChanges (sharpSum (s.char D)) (windowJ c d (T X) ∩ Set.range Nat.cast)
+def LocalSigns.Corollary_1_3 : Prop :=
+∀ (α β : ℝ),
+  0 < α →
+    α < β →
+      β < 1 →
+        (∀ (k : ℤ),
+            Even k →
+              2 ≤ k →
+                ∀ (N : ℕ),
+                  0 < N →
+                    (∃ f ∈ realCuspForms N k, f ≠ 0) →
+                      ∀ (M a : ℕ) (hM : 0 < M) (ha : a.Coprime M),
+                        TendstoInProbTopDiv (Sample.prime M a hM ha).points
+                          (fun x P =>
+                            ⨅ f,
+                              ⨅ (_ : f ∈ realCuspForms N k ∧ f ≠ 0),
+                                signChanges
+                                  (twistOnAxis (fun n => (LocalSigns.fourierCoeff f n).re)
+                                    ((Sample.prime M a hM ha).char P))
+                                  {x | Real.log ↑P ^ α < -Real.log x ∧ -Real.log x < Real.log ↑P ^ β ∧ 0 < x})
+                          fun x P => Real.log (Real.log ↑P)) ∧
+          (∀ (s : Sample),
+              TendstoInProbTopDiv s.points
+                (fun x D =>
+                  ⨅ uv,
+                    ⨅ (_ : uv ≠ 0),
+                      signChanges (fun y => uv.1 * sharpSum (s.char D) y + uv.2 * smoothSum (s.char D) y)
+                        {y |
+                          Real.log ↑(s.conductor D) ^ α < Real.log y ∧
+                            Real.log y < Real.log ↑(s.conductor D) ^ β ∧ 0 < y})
+                fun x D => Real.log (Real.log ↑(s.conductor D))) ∧
+            ∀ (s : Sample),
+              TendstoInProbTopDiv s.points
+                (fun x D =>
+                  ↑(signChangingZeros (fekete (s.char D) (s.conductor D))
+                      {t |
+                        Real.exp (-Real.log ↑(s.conductor D) ^ β) < 1 - t ∧
+                          1 - t < Real.exp (-Real.log ↑(s.conductor D) ^ α)}))
+                fun x D => Real.log (Real.log ↑(s.conductor D))
+def LocalSigns.Corollary_1_3_sharpIntegers : Prop :=
+∀ (α β : ℝ),
+  0 < α →
+    α < β →
+      β < 1 →
+        ∀ (s : Sample),
+          TendstoInProbTopDiv s.points
+            (fun x D =>
+              signChanges (sharpSum (s.char D))
+                ({y | Real.log ↑(s.conductor D) ^ α < Real.log y ∧ Real.log y < Real.log ↑(s.conductor D) ^ β ∧ 0 < y} ∩
+                  Set.range Nat.cast))
+            fun x D => Real.log (Real.log ↑(s.conductor D))
+structure LocalSigns.KernelData.Hyp {m : ℕ} (A : ArithData m) (W : KernelData m) : Prop
+number of parameters: 3
+fields:
+  LocalSigns.KernelData.Hyp.pos : ∀ (j : Fin m), 0 < W.r j
+  LocalSigns.KernelData.Hyp.locBdd : ∀ (j : Fin m) (l : Fin (W.r j)) (a b : ℝ),
+      0 < a → ∃ C, ∀ y ∈ Set.Icc a b, |W.K j l y| ≤ C
+  LocalSigns.KernelData.Hyp.pwc : ∀ (j : Fin m) (l : Fin (W.r j)), PiecewiseContinuousOnPos (W.K j l)
+  LocalSigns.KernelData.Hyp.atZero : ∀ (j : Fin m) (l : Fin (W.r j)),
+      ∃ ε, 0 < ε ∧ (fun y => W.K j l y - W.K0 j l) =O[nhdsWithin 0 (Set.Ioi 0)] fun y => y ^ ε
+  LocalSigns.KernelData.Hyp.atTop : ∀ (j : Fin m) (l : Fin (W.r j)) (B : ℝ),
+      0 < B → W.K j l =O[Filter.atTop] fun y => y ^ (-B)
+  LocalSigns.KernelData.Hyp.indep : ∀ (j : Fin m) (c : Fin (W.r j) → ℝ),
+      W.comb j c =ᵐ[MeasureTheory.volume.restrict (Set.Ioi 0)] 0 → c = 0
+  LocalSigns.KernelData.Hyp.threshold : ∀ (j : Fin m) (c : Fin (W.r j) → ℝ),
+      c ≠ 0 → ∃ g, AnalyticAt ℂ g 0 ∧ W.mellinCont j c =ᶠ[nhdsWithin 0 {0}ᶜ] fun s => s ^ ⌈(A.κ j - 1) / 2⌉ * g s
+constructor:
+  LocalSigns.KernelData.Hyp.mk {m : ℕ} {A : ArithData m} {W : KernelData m} (pos : ∀ (j : Fin m), 0 < W.r j)
+    (locBdd : ∀ (j : Fin m) (l : Fin (W.r j)) (a b : ℝ), 0 < a → ∃ C, ∀ y ∈ Set.Icc a b, |W.K j l y| ≤ C)
+    (pwc : ∀ (j : Fin m) (l : Fin (W.r j)), PiecewiseContinuousOnPos (W.K j l))
+    (atZero :
+      ∀ (j : Fin m) (l : Fin (W.r j)),
+        ∃ ε, 0 < ε ∧ (fun y => W.K j l y - W.K0 j l) =O[nhdsWithin 0 (Set.Ioi 0)] fun y => y ^ ε)
+    (atTop : ∀ (j : Fin m) (l : Fin (W.r j)) (B : ℝ), 0 < B → W.K j l =O[Filter.atTop] fun y => y ^ (-B))
+    (indep : ∀ (j : Fin m) (c : Fin (W.r j) → ℝ), W.comb j c =ᵐ[MeasureTheory.volume.restrict (Set.Ioi 0)] 0 → c = 0)
+    (threshold :
+      ∀ (j : Fin m) (c : Fin (W.r j) → ℝ),
+        c ≠ 0 → ∃ g, AnalyticAt ℂ g 0 ∧ W.mellinCont j c =ᶠ[nhdsWithin 0 {0}ᶜ] fun s => s ^ ⌈(A.κ j - 1) / 2⌉ * g s) :
+    KernelData.Hyp A W
+def LocalSigns.Theorem_2_1 : Prop :=
+∀ (m : ℕ) (A : ArithData m) (W : KernelData m),
+  A.Hyp →
+    KernelData.Hyp A W →
+      ∀ (s : Sample),
+        (∀ (T : ℝ → ℝ),
+            Admissible T →
+              ∀ (c d : ℝ),
+                0 < c →
+                  c < d →
+                    TendstoInProbTop s.points fun X D =>
+                      ⨅ u,
+                        ⨅ (_ : u ∈ directions A W ∧ u ≠ 0),
+                          signChanges (dirComb A W u (s.char D)) (windowI c d (T X))) ∧
+          ∀ (Tm Tp : ℝ → ℝ),
+            Filter.Tendsto Tm Filter.atTop Filter.atTop →
+              (∀ᶠ (X : ℝ) in Filter.atTop, Tp X ≤ Real.log X / Real.log (Real.log X) ^ 2) →
+                Filter.Tendsto (fun X => Tp X / Tm X) Filter.atTop Filter.atTop →
+                  TendstoInProbTopDiv s.points
+                    (fun X D =>
+                      ⨅ u,
+                        ⨅ (_ : u ∈ directions A W ∧ u ≠ 0),
+                          signChanges (dirComb A W u (s.char D)) (Set.Ioo (Real.exp (-Tp X)) (Real.exp (-Tm X))))
+                    fun X x => Real.log (Tp X / Tm X)
+def LocalSigns.Lemma_4_1 : Prop :=
+∀ (s : Sample),
+  ∃ C₀ C₁ X₀,
+    ∀ (X : ℝ),
+      X₀ ≤ X →
+        ∃ w,
+          IsAuxMeasure X C₀ w ∧ ∀ E ⊆ s.points X, ↑E.card / ↑(s.points X).card ≤ C₁ * ∑ D ∈ Finset.image s.toAux E, w D
+def LocalSigns.Lemma_4_2 : Prop :=
+∀ (J : ℕ),
+  1 ≤ J →
+    ∀ (C₀ : ℝ),
+      ∃ CJ KJ X₀,
+        ∀ (X : ℝ),
+          X₀ ≤ X →
+            ∀ (w : ℤ → ℝ),
+              IsAuxMeasure X C₀ w →
+                ∀ (V : ℕ),
+                  ↑V ≤ X ^ (1 / 20) →
+                    ∀ (A : ℝ),
+                      0 ≤ A →
+                        ∀ (c : ℕ → ℂ),
+                          (∀ (n : ℕ), ‖c n‖ ≤ A * ↑(divisorFn J n) / √↑n) →
+                            ∑ D ∈ auxRange X, w D * ‖∑ n ∈ Finset.Icc 1 V, c n * ↑(kronecker D n)‖ ^ 2 ≤
+                                KJ * A ^ 2 * Real.log X ^ CJ ∧
+                              ‖∑ m ∈ Finset.Icc 1 V,
+                                    ∑ n ∈ Finset.Icc 1 V with ¬IsSquare (m * n),
+                                      c m * (starRingEnd ℂ) (c n) *
+                                        ∑ D ∈ auxRange X, ↑(w D) * ↑(kronecker D m * kronecker D n)‖ ≤
+                                KJ * A ^ 2 * X ^ (-(9 / 10)) * ↑V ^ 3 * Real.log X ^ (2 * J + 1)
+def LocalSigns.Proposition_4_3 : Prop :=
+∀ (m : ℕ) (A : ArithData m),
+  A.Hyp →
+    ∀ (j : Fin m) (ρ : ℕ → ℂ),
+      IsDirichletInverse (A.lam j) ρ →
+        ∀ (C₀ : ℝ),
+          ∃ C K X₀,
+            ∀ (X : ℝ),
+              X₀ ≤ X →
+                ∀ (T : ℝ),
+                  1 ≤ T →
+                    T ≤ Real.log X / Real.log (Real.log X) ^ 2 →
+                      ∀ (w : ℤ → ℝ),
+                        IsAuxMeasure X C₀ w →
+                          ∀ (t : ℝ),
+                            ∑ D ∈ auxRange X,
+                                w D *
+                                  ‖dirPoly (cutoffY X) (A.lam j) D (↑(1 / T) * (1 + ↑t * Complex.I)) *
+                                        dirPoly (cutoffY X) ρ D ↑(1 / T)‖ ^
+                                    2 ≤
+                              K * (2 + |t|) ^ C
+def LocalSigns.MellinContAnalytic : Prop :=
+∀ (K : ℝ → ℝ) (K0 : ℝ),
+  (∀ (a b : ℝ), 0 < a → ∃ C, ∀ y ∈ Set.Icc a b, |K y| ≤ C) →
+    PiecewiseContinuousOnPos K →
+      (∃ ε, 0 < ε ∧ (fun y => K y - K0) =O[nhdsWithin 0 (Set.Ioi 0)] fun y => y ^ ε) →
+        (∀ (B : ℝ), 0 < B → K =O[Filter.atTop] fun y => y ^ (-B)) →
+          AnalyticAt ℂ (mellin fun y => ↑(K y - K0 * (Set.Ioc 0 1).indicator 1 y)) 0
+def LocalSigns.AdaptedBasis : Prop :=
+∀ (m : ℕ) (W : KernelData m),
+  W.AnalyticHyp →
+    ∀ (j : Fin m),
+      ∃ b q,
+        LinearIndependent ℝ b ∧
+          StrictMono q ∧
+            ∀ (l : Fin (W.r j)),
+              ∃ g, AnalyticAt ℂ g 0 ∧ g 0 = 1 ∧ W.mellinCont j (b l) =ᶠ[nhdsWithin 0 {0}ᶜ] fun s => s ^ q l * g s
+def LocalSigns.NewformKernelsHyp : Prop :=
+∀ (m : ℕ) (A : ArithData m) (W : KernelData m) (m₀ : ℕ) (h : (j : Fin m) → Fin (W.r j) → ℕ),
+  1 ≤ m₀ →
+    (∀ (j : Fin m), 0 < W.r j) →
+      (∀ (j : Fin m) (l : Fin (W.r j)), 0 < h j l) →
+        (∀ (j : Fin m), Function.Injective (h j)) →
+          (∀ (j : Fin m), A.κ j ≤ 1) →
+            (∀ (j : Fin m) (l : Fin (W.r j)) (y : ℝ), W.K j l y = (↑(h j l) * y) ^ m₀ * Real.exp (-(↑(h j l) * y))) →
+              (∀ (j : Fin m) (l : Fin (W.r j)), W.K0 j l = 0) → KernelData.Hyp A W
+def LocalSigns.LapPairReal : Prop :=
+∀ (F : ℂ → ℂ),
+  (∀ (z : ℂ), 0 < z.re → F ((starRingEnd ℂ) z) = (starRingEnd ℂ) (F z)) →
+    ∀ (φ : ℝ → ℝ), IsTest φ → ∀ (η : ℝ), 0 < η → (lapPair F η φ).im = 0
+structure LocalSigns.IsWhiteNoise {Ω : Type} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (K : ℕ)
+  (W : Fin K → (ℝ → ℝ) → Ω → ℝ) : Prop
+number of parameters: 5
+fields:
+  LocalSigns.IsWhiteNoise.meas : ∀ (a : Fin K) (f : ℝ → ℝ), Measurable (W a f)
+  LocalSigns.IsWhiteNoise.gauss : ∀ (n : ℕ) (as : Fin n → Fin K) (fs : Fin n → ℝ → ℝ),
+      (∀ (i : Fin n), MeasureTheory.MemLp (fs i) 2 (MeasureTheory.volume.restrict (Set.Ioi 0))) →
+        ProbabilityTheory.HasLaw (fun x => ∑ i, W (as i) (fs i) x)
+          (ProbabilityTheory.gaussianReal 0
+            (∑ i, ∑ k, if as i = as k then ∫ (u : ℝ) in Set.Ioi 0, fs i u * fs k u else 0).toNNReal)
+          μ
+constructor:
+  LocalSigns.IsWhiteNoise.mk {Ω : Type} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {K : ℕ}
+    {W : Fin K → (ℝ → ℝ) → Ω → ℝ} (meas : ∀ (a : Fin K) (f : ℝ → ℝ), Measurable (W a f))
+    (gauss :
+      ∀ (n : ℕ) (as : Fin n → Fin K) (fs : Fin n → ℝ → ℝ),
+        (∀ (i : Fin n), MeasureTheory.MemLp (fs i) 2 (MeasureTheory.volume.restrict (Set.Ioi 0))) →
+          ProbabilityTheory.HasLaw (fun x => ∑ i, W (as i) (fs i) x)
+            (ProbabilityTheory.gaussianReal 0
+              (∑ i, ∑ k, if as i = as k then ∫ (u : ℝ) in Set.Ioi 0, fs i u * fs k u else 0).toNNReal)
+            μ) :
+    IsWhiteNoise μ K W
+def LocalSigns.AnalyticVersion : Prop :=
+∀ (Ω : Type) [mΩ : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω),
+  MeasureTheory.IsProbabilityMeasure μ →
+    ∀ (K : ℕ) (W : Fin K → (ℝ → ℝ) → Ω → ℝ),
+      IsWhiteNoise μ K W →
+        ∀ (a : Fin K) (U : Set ℂ),
+          IsOpen U →
+            ∀ (k : ℂ → ℝ → ℂ),
+              (∀ z ∈ U, Measurable (k z)) →
+                (∀ (u : ℝ), 0 < u → DifferentiableOn ℂ (fun z => k z u) U) →
+                  (∀ z ∈ U,
+                      ∃ r,
+                        0 < r ∧
+                          ∃ g,
+                            MeasureTheory.MemLp g 2 (MeasureTheory.volume.restrict (Set.Ioi 0)) ∧
+                              ∀ w ∈ Metric.ball z r, ∀ (u : ℝ), 0 < u → ‖k w u‖ ≤ g u) →
+                    ∀ m ≤ mΩ,
+                      (∀ z ∈ U, Measurable (W a fun u => (k z u).re) ∧ Measurable (W a fun u => (k z u).im)) →
+                        ∃ G,
+                          (Measurable fun p => G p.2 p.1) ∧
+                            (∀ᵐ (x : Ω) ∂μ, DifferentiableOn ℂ (fun z => G z x) U) ∧ ∀ z ∈ U, G z =ᵐ[μ] cW W a (k z)
+def LocalSigns.CharSumCLT : Prop :=
+∀ (C₀ σ2 : ℝ) (w : ℝ → ℤ → ℝ) (Y : ℝ → ℕ) (v : ℝ → ℕ → ℝ),
+  (∀ᶠ (X : ℝ) in Filter.atTop, IsAuxMeasure X C₀ (w X)) →
+    (∀ (X : ℝ) (p : ℕ), ¬Nat.Prime p ∨ Y X < p → v X p = 0) →
+      (∀ (r : ℕ), ∀ᶠ (X : ℝ) in Filter.atTop, ↑(Y X) ^ r ≤ X ^ (1 / 2)) →
+        (∀ (ε : ℝ), 0 < ε → ∀ᶠ (X : ℝ) in Filter.atTop, ∀ (p : ℕ), |v X p| ≤ ε) →
+          Filter.Tendsto (fun X => ∑ p ∈ Finset.range (Y X + 1), v X p ^ 2) Filter.atTop (nhds σ2) →
+            MeasureTheory.TendstoInDistribution (fun X D => ∑ p ∈ Finset.range (Y X + 1), v X p * ↑(kronecker D p))
+              Filter.atTop (fun x => x) (fun X => auxProb (w X) X) (ProbabilityTheory.gaussianReal 0 σ2.toNNReal)
+def LocalSigns.ArithCovariance : Prop :=
+∀ (m : ℕ) (A : ArithData m),
+  A.Hyp →
+    ∀ (i j : Fin m) (R : ℝ) (a : ℝ → ℝ) (Y : ℝ → ℕ),
+      Filter.Tendsto a Filter.atTop (nhdsWithin 0 (Set.Ioi 0)) →
+        (∀ᶠ (X : ℝ) in Filter.atTop, 1 ≤ Y X) →
+          Filter.Tendsto (fun X => ↑(Y X) ^ (-(2 * a X)) / a X) Filter.atTop (nhds 0) →
+            TendstoUniformlyOn
+                (fun X ts =>
+                  ∑ p ∈ Finset.range (Y X + 1) with Nat.Prime p,
+                    A.b i p 1 * (starRingEnd ℂ) (A.b j p 1) * hcoef (a X) p (1 + ↑ts.1 * Complex.I) *
+                      (starRingEnd ℂ) (hcoef (a X) p (1 + ↑ts.2 * Complex.I)))
+                (fun ts =>
+                  if i = j then logCov (1 + ↑ts.1 * Complex.I) ((starRingEnd ℂ) (1 + ↑ts.2 * Complex.I)) else 0)
+                Filter.atTop (Set.Icc (-R) R ×ˢ Set.Icc (-R) R) ∧
+              TendstoUniformlyOn
+                (fun X ts =>
+                  ∑ p ∈ Finset.range (Y X + 1) with Nat.Prime p,
+                    A.b i p 1 * A.b j p 1 * hcoef (a X) p (1 + ↑ts.1 * Complex.I) *
+                      hcoef (a X) p (1 + ↑ts.2 * Complex.I))
+                (fun ts => if i = j ∧ A.isReal j then logCov (1 + ↑ts.1 * Complex.I) (1 + ↑ts.2 * Complex.I) else 0)
+                Filter.atTop (Set.Icc (-R) R ×ˢ Set.Icc (-R) R)
+def LocalSigns.Lemma52 : Prop :=
+∀ (Ω : Type) [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω),
+  MeasureTheory.IsProbabilityMeasure μ →
+    ∀ (m : ℕ) (W : Fin (2 * m) → (ℝ → ℝ) → Ω → ℝ),
+      IsWhiteNoise μ (2 * m) W →
+        ∀ (isReal : Fin m → Prop) (j : Fin m) (k : ℂ → ℝ → ℂ),
+          (∀ (z : ℂ), 0 < z.re → MeasureTheory.MemLp (k z) 2 (MeasureTheory.volume.restrict (Set.Ioi 0))) →
+            (∀ (η : ℝ),
+                0 < η → ∃ C, ∀ (z : ℂ), η ≤ z.re → ∫ (u : ℝ) in Set.Ioi 0, ‖k z u‖ ^ 2 ≤ C * (1 + Real.log (2 + ‖z‖))) →
+              ∀ (G : ℂ → Ω → ℂ),
+                (Measurable fun p => G p.2 p.1) →
+                  (∀ᵐ (x : Ω) ∂μ, DifferentiableOn ℂ (fun z => G z x) {z | 0 < z.re}) →
+                    (∀ (z : ℂ), 0 < z.re → G z =ᵐ[μ] noiseGval isReal W j (k z)) →
+                      ∀ (θ : ℝ),
+                        (∀ (η : ℝ),
+                            0 < η →
+                              ∃ C N,
+                                ∀ (z : ℂ),
+                                  η ≤ z.re →
+                                    ∫⁻ (x : Ω), ↑‖z ^ ↑θ * Complex.exp (G z x)‖₊ ^ 2 ∂μ ≤
+                                      ENNReal.ofReal (C * (2 + ‖z‖) ^ N)) ∧
+                          ∀ᵐ (x : Ω) ∂μ, LaplaceAdmissible fun z => z ^ ↑θ * Complex.exp (G z x)
+def LocalSigns.LogRatio : Prop :=
+∀ (m : ℕ) (A : ArithData m),
+  A.Hyp →
+    ∀ (j : Fin m) (ρ : ℕ → ℂ),
+      IsDirichletInverse (A.lam j) ρ →
+        ∀ (C₀ R : ℝ) (T : ℝ → ℝ) (w : ℝ → ℤ → ℝ),
+          Admissible T →
+            (∀ᶠ (X : ℝ) in Filter.atTop, IsAuxMeasure X C₀ (w X)) →
+              ∀ (ε : ℝ),
+                0 < ε →
+                  Filter.Tendsto
+                    (fun X =>
+                      ∑ D ∈ auxRange X with
+                        ¬(‖dirPoly (cutoffY X) (A.lam j) D ↑(1 / T X) * dirPoly (cutoffY X) ρ D ↑(1 / T X) - 1‖ ≤ ε ∧
+                            ∀ t ∈ Set.Icc (-R) R,
+                              ∃ e,
+                                ‖e‖ ≤ ε ∧
+                                  dirPoly (cutoffY X) (A.lam j) D (↑(1 / T X) * (1 + ↑t * Complex.I)) *
+                                      dirPoly (cutoffY X) ρ D ↑(1 / T X) =
+                                    dirPoly (cutoffY X) (A.lam j) D ↑(1 / T X) * dirPoly (cutoffY X) ρ D ↑(1 / T X) *
+                                      Complex.exp
+                                        (primeSumG A j (cutoffY X) (1 / T X) D (1 + ↑t * Complex.I) -
+                                            ↑(A.κ j / 2) * Complex.log (1 + ↑t * Complex.I) +
+                                          e)),
+                        w X D)
+                    Filter.atTop (nhds 0)
+def LocalSigns.BilateralTransform : Prop :=
+∀ (m : ℕ) (A : ArithData m) (W : KernelData m),
+  W.AnalyticHyp →
+    ∀ (j : Fin m) (c : Fin (W.r j) → ℝ) (q : ℤ) (ρ : ℕ → ℂ) (Y : ℕ) (T : ℝ) (D : ℤ),
+      0 < T →
+        Measurable (localZTrunc A W j c q ρ Y T D) ∧
+          ∀ (z : ℂ),
+            0 < z.re →
+              MeasureTheory.Integrable (fun v => Complex.exp (-(z * ↑v)) * localZTrunc A W j c q ρ Y T D v)
+                  MeasureTheory.volume ∧
+                ∫ (v : ℝ), Complex.exp (-(z * ↑v)) * localZTrunc A W j c q ρ Y T D v =
+                  ↑(1 / T) ^ (-q) * W.mellinCont j c (↑(1 / T) * z) *
+                    (dirPoly Y (A.lam j) D (↑(1 / T) * z) * dirPoly Y ρ D ↑(1 / T))
+def LocalSigns.Proposition_5_1 : Prop :=
+∀ (m : ℕ) (A : ArithData m),
+  A.Hyp →
+    ∀ (ρ : Fin m → ℕ → ℂ),
+      (∀ (j : Fin m), IsDirichletInverse (A.lam j) (ρ j)) →
+        ∀ (C₀ : ℝ) (T : ℝ → ℝ) (w : ℝ → ℤ → ℝ),
+          Admissible T →
+            (∀ᶠ (X : ℝ) in Filter.atTop, IsAuxMeasure X C₀ (w X)) →
+              Filter.Tendsto (fun X => ∑ D ∈ auxRange X with ∃ j, dirPoly (cutoffY X) (ρ j) D ↑(1 / T X) = 0, w X D)
+                  Filter.atTop (nhds 0) ∧
+                ∀ (Ω : Type) [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                  [inst_1 : MeasureTheory.IsProbabilityMeasure μ] (Wn : Fin (2 * m) → (ℝ → ℝ) → Ω → ℝ),
+                  IsWhiteNoise μ (2 * m) Wn →
+                    ∀ (G : Fin m → ℂ → Ω → ℂ),
+                      (∀ (j : Fin m), Measurable fun p => G j p.2 p.1) →
+                        (∀ (j : Fin m), ∀ᵐ (x : Ω) ∂μ, DifferentiableOn ℂ (fun z => G j z x) {z | 0 < z.re}) →
+                          (∀ (j : Fin m) (z : ℂ), 0 < z.re → G j z =ᵐ[μ] noiseG A.isReal Wn j z) →
+                            ∀ (R : ℝ),
+                              0 < R →
+                                ∀ (n : ℕ) (js : Fin n → Fin m) (g : ℝ → Fin n → ℝ → ℂ) (g₀ : Fin n → ℝ → ℂ),
+                                  (∀ (k : Fin n), ContinuousOn (g₀ k) (Set.Icc (-R) R)) →
+                                    (∀ᶠ (X : ℝ) in Filter.atTop, ∀ (k : Fin n), ContinuousOn (g X k) (Set.Icc (-R) R)) →
+                                      (∀ (k : Fin n),
+                                          TendstoUniformlyOn (fun X => g X k) (g₀ k) Filter.atTop (Set.Icc (-R) R)) →
+                                        MeasureTheory.TendstoInDistribution
+                                          (fun X D k =>
+                                            ∫ (t : ℝ) in -R..R,
+                                              g X k t *
+                                                (dirPoly (cutoffY X) (A.lam (js k)) D
+                                                    (↑(1 / T X) * (1 + ↑t * Complex.I)) *
+                                                  dirPoly (cutoffY X) (ρ (js k)) D ↑(1 / T X)))
+                                          Filter.atTop
+                                          (fun x k =>
+                                            ∫ (t : ℝ) in -R..R,
+                                              g₀ k t *
+                                                ((1 + ↑t * Complex.I) ^ ↑(-(A.κ (js k) / 2)) *
+                                                  Complex.exp (G (js k) (1 + ↑t * Complex.I) x)))
+                                          (fun X => auxProb (w X) X) μ
+def LocalSigns.Proposition_5_3 : Prop :=
+∀ (m : ℕ) (A : ArithData m) (W : KernelData m),
+  A.Hyp →
+    W.AnalyticHyp →
+      ∀ (ρ : Fin m → ℕ → ℂ),
+        (∀ (j : Fin m), IsDirichletInverse (A.lam j) (ρ j)) →
+          ∀ (C₀ : ℝ) (T : ℝ → ℝ) (w : ℝ → ℤ → ℝ),
+            Admissible T →
+              (∀ᶠ (X : ℝ) in Filter.atTop, IsAuxMeasure X C₀ (w X)) →
+                ∀ (Ω : Type) [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                  [inst_1 : MeasureTheory.IsProbabilityMeasure μ] (Wn : Fin (2 * m) → (ℝ → ℝ) → Ω → ℝ),
+                  IsWhiteNoise μ (2 * m) Wn →
+                    ∀ (G : Fin m → ℂ → Ω → ℂ),
+                      (∀ (j : Fin m), Measurable fun p => G j p.2 p.1) →
+                        (∀ (j : Fin m), ∀ᵐ (x : Ω) ∂μ, DifferentiableOn ℂ (fun z => G j z x) {z | 0 < z.re}) →
+                          (∀ (j : Fin m) (z : ℂ), 0 < z.re → G j z =ᵐ[μ] noiseG A.isReal Wn j z) →
+                            ∀ (n : ℕ) (js : Fin n → Fin m) (cs : (k : Fin n) → Fin (W.r (js k)) → ℝ) (qs : Fin n → ℤ)
+                              (gs : Fin n → ℂ → ℂ) (φs : Fin n → ℝ → ℝ),
+                              (∀ (k : Fin n),
+                                  AnalyticAt ℂ (gs k) 0 ∧
+                                    gs k 0 = 1 ∧
+                                      W.mellinCont (js k) (cs k) =ᶠ[nhdsWithin 0 {0}ᶜ] fun s => s ^ qs k * gs k s) →
+                                (∀ (k : Fin n), IsTest (φs k)) →
+                                  MeasureTheory.TendstoInDistribution
+                                    (fun X D k =>
+                                      ∫ (v : ℝ),
+                                        localZ A W (js k) (cs k) (qs k) (ρ (js k)) (cutoffY X) (T X) D v * ↑(φs k v))
+                                    Filter.atTop
+                                    (fun x k =>
+                                      lapPair (fun z => z ^ ↑(↑(qs k) - A.κ (js k) / 2) * Complex.exp (G (js k) z x)) 1
+                                        (φs k))
+                                    (fun X => auxProb (w X) X) μ
+def LocalSigns.LaplaceFunction.LapPairRealAllLines : Prop :=
+∀ (F : ℂ → ℂ),
+  (∀ (z : ℂ), 0 < z.re → F ((starRingEnd ℂ) z) = (starRingEnd ℂ) (F z)) →
+    ∀ (φ : ℝ → ℝ), IsTest φ → ∀ (η : ℝ), (lapPair F η φ).im = 0
